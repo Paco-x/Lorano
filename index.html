@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0908">
+  <meta name="color-scheme" content="dark">
+
+  <!-- SEO Principal & Local (Landes / Aquitaine) -->
+  <title>Lorano — Agence Web &amp; Automatisations dans les Landes &amp; Aquitaine</title>
+  <meta name="description" content="Lorano est une agence web basée dans les Landes (Aquitaine). Création de sites internet sur mesure, identité digitale, SEO et automatisations pour entreprises.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="geo.region" content="FR-NAQ">
+  <meta name="geo.placename" content="Landes, Aquitaine">
+  <link rel="canonical" href="https://lorano.fr/">
+
+  <!-- Open Graph / Réseaux sociaux -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lorano">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://lorano.fr/">
+  <meta property="og:title" content="Lorano — Agence Web &amp; Automatisations (Landes &amp; Aquitaine)">
+  <meta property="og:description" content="Studio web &amp; automatisations sur mesure. Sites rapides, design éditorial et workflows connectés. Réponse sous 24 h ouvrées.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0908'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Plus Jakarta Sans,sans-serif' font-weight='800' text-anchor='middle' fill='%23FF3D00'%3El%3C/text%3E%3C/svg%3E">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.reveal-scroll{opacity:1;transform:none}</style></noscript>
+
+  <!-- Données structurées Google (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://lorano.fr/#website",
+        "url": "https://lorano.fr/",
+        "name": "Lorano",
+        "alternateName": ["Lorano Studio", "Agence Web Lorano"],
+        "inLanguage": "fr-FR"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://lorano.fr/#organization",
+        "name": "Lorano",
+        "url": "https://lorano.fr/",
+        "email": "contact@lorano.fr",
+        "description": "Agence web dans les Landes et en Aquitaine spécialisée dans la création de sites internet sur mesure, le référencement SEO et l'automatisation des processus métiers.",
+        "priceRange": "€€",
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "Nouvelle-Aquitaine",
+          "addressLocality": "Landes",
+          "addressCountry": "FR"
+        },
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "Landes" },
+          { "@type": "AdministrativeArea", "name": "Aquitaine" },
+          { "@type": "AdministrativeArea", "name": "Nouvelle-Aquitaine" },
+          { "@type": "Country", "name": "France" }
+        ],
+        "knowsAbout": [
+          "Création de site internet",
+          "Agence web",
+          "Web design sur mesure",
+          "Référencement SEO",
+          "Automatisation des processus métiers"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Combien de temps faut-il pour créer mon site web ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Comptez entre 2 et 5 semaines selon l'ampleur du site et le nombre d'automatisations souhaitées."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Intervenez-vous uniquement dans les Landes et en Aquitaine ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lorano est basée dans les Landes en Aquitaine et accompagne les entreprises localement ainsi que partout en France à distance."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contact">Aller au formulaire de contact</a>
+
+  <!-- Navigation Studio flottante (Inspiration Elias) -->
+  <header class="navbar" id="top">
+    <div class="nav-inner">
+      <a href="/" class="studio-logo" aria-label="Lorano — Recharger le site">
+        lorano<span class="logo-reg">®</span>
+      </a>
+
+      <div class="nav-dock">
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="#projets">PORTFOLIO</a>
+          <span class="nav-dot">•</span>
+          <a href="#services">EXPERTISES</a>
+          <span class="nav-dot">•</span>
+          <a href="#methode">MÉTHODE</a>
+          <span class="nav-dot">•</span>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <a href="#contact" class="btn-vermilion">
+          <span>LANCER UN PROJET</span>
+          <span class="btn-arrow">→</span>
+        </a>
+
+        <button class="menu-pill" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span>MENU</span>
+          <span class="menu-dots">⋮⋮</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile / Plein écran -->
+  <div class="mobile-drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawerClose" aria-label="Fermer le menu">FERMER ✕</button>
+    <a href="#projets">PORTFOLIO</a>
+    <a href="#services">EXPERTISES</a>
+    <a href="#methode">MÉTHODE</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact" class="btn-vermilion">LANCER UN PROJET →</a>
+  </div>
+
+  <main>
+    <!-- HERO SECTION (Atmosphère Orange Brûlé / Terracotta) -->
+    <section class="hero" id="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-noise" aria-hidden="true"></div>
+
+      <div class="hero-center">
+
+        <h1 class="hero-title reveal-up" style="--d:0.1s">
+          DES SITES QUI VOUS FONT REMARQUER. DES AUTOMATISATIONS QUI FONT LE RESTE.
+        </h1>
+
+        <!-- Barre interactive du Hero (renvoie vers le formulaire pré-rempli) -->
+        <form class="hero-prompt reveal-up" id="heroPromptForm" style="--d:0.22s">
+          <input
+            type="text"
+            id="heroPromptInput"
+            placeholder="Posez votre question à l’assistant Lorano…"
+            autocomplete="off"
+            maxlength="300"
+            aria-label="Posez votre question à l’assistant Lorano"
+          >
+          <button type="submit" class="prompt-submit" aria-label="Envoyer la question">↑</button>
+        </form>
+
+        <div class="prompt-chips reveal-up" style="--d:0.28s" id="chatChips">
+          <button type="button" class="chip">Que faites-vous ?</button>
+          <button type="button" class="chip">Quels délais ?</button>
+          <button type="button" class="chip">Combien ça coûte ?</button>
+        </div>
+
+        <div class="hero-chat" id="heroChat" hidden>
+          <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+          <p class="chat-note">Assistant IA : il peut se tromper. <a href="#contact">Parler à une vraie personne →</a></p>
+        </div>
+
+        <p class="hero-sub reveal-up" style="--d:0.32s">
+          Lorano — Agence web dans les Landes &amp; en Aquitaine : création de sites sur mesure, design éditorial et automatisations. Devis gratuit · Réponse sous 24 h ouvrées.
+        </p>
+        <a class="hero-link reveal-up" style="--d:0.42s" href="#projets">Voir les démos ↓</a>
+      </div>
+
+      <!-- Bandeau bas lumineux (équivalent de la frise de marques du bas) -->
+      <div class="hero-horizon">
+        <div class="horizon-track">
+          <div class="horizon-item">
+            <strong>SITES SUR MESURE</strong>
+            <span>HTML · CSS · JS &amp; Performance</span>
+          </div>
+          <span class="horizon-sep">•</span>
+          <div class="horizon-item">
+            <strong>AUTOMATISATIONS</strong>
+            <span>Devis, CRM &amp; Relances auto</span>
+          </div>
+          <span class="horizon-sep">•</span>
+          <div class="horizon-item">
+            <strong>LANDES &amp; AQUITAINE</strong>
+            <span>Accompagnement local &amp; national</span>
+          </div>
+          <span class="horizon-sep">•</span>
+          <div class="horizon-item">
+            <strong>SEO &amp; VISIBILITÉ</strong>
+            <span>Structure optimisée pour Google</span>
+          </div>
+          <span class="horizon-sep">•</span>
+          <div class="horizon-item">
+            <strong>RÉPONSE SOUS 24H</strong>
+            <span>Devis gratuit &amp; sans engagement</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : ANNEAU 3D DE PROJETS (Tourne avec le scroll + Cliquable) -->
+    <section class="section ring-section" id="projets">
+      <div class="container">
+        <div class="section-head reveal-scroll">
+          <span class="mono-tag">// PORTFOLIO &amp; DÉMOS STUDIO</span>
+          <h2>Des démos pour voir ce que Lorano peut faire pour vous</h2>
+          <p>Trois concepts conçus et codés par Lorano. Glissez l’anneau, cliquez sur un projet pour voir son architecture, ou réservez la prochaine place.</p>
+        </div>
+      </div>
+
+      <div class="ring-viewport" id="ringViewport">
+        <div class="ring-stage">
+          <div class="ring-spinner" id="ringSpinner">
+            <!-- Carte 1 : Ondine -->
+            <article
+              class="ring-card"
+              data-index="0"
+              data-title="Ondine"
+              data-tag="DÉMO STUDIO · LUXE &amp; BIEN-ÊTRE"
+              data-location="Spa urbain · Concept"
+              data-desc="Direction artistique minérale (beige pierre et vert olive) pour un spa urbain haut de gamme. Parcours de réservation épuré, présentation éditoriale des rituels de soins et temps de chargement instantané."
+              data-features="Design éditorial sur mesure, Parcours réservation intégré, Optimisation mobile &amp; SEO local"
+              data-accent="#B8D358"
+            >
+              <div class="rc-visual rc-spa">
+                <span class="rc-pill">Démo · Bien-être</span>
+                <div class="rc-mock">
+                  <small>SPA URBAIN</small>
+                  <strong>Ondine</strong>
+                </div>
+              </div>
+              <div class="rc-foot">
+                <div>
+                  <h3>Ondine</h3>
+                  <span>Site vitrine &amp; réservation</span>
+                </div>
+                <span class="rc-open">Voir ↗</span>
+              </div>
+            </article>
+
+            <!-- Carte 2 : IdeeRenov -->
+            <article
+              class="ring-card"
+              data-index="1"
+              data-title="IdeeRenov"
+              data-tag="DÉMO STUDIO · ARTISANAT &amp; AUTOMATISATION"
+              data-location="Landes &amp; Nouvelle-Aquitaine"
+              data-desc="Site d'acquisition pensé pour les entreprises du bâtiment et de la rénovation. Chaque demande de devis qualifie automatiquement le chantier, alimente un tableau de suivi et déclenche un e-mail client instantané."
+              data-features="Tunnel de devis intelligent, Notification &amp; suivi CRM automatisé, Référencement local Artisans"
+              data-accent="#FF6B35"
+            >
+              <div class="rc-visual rc-reno">
+                <span class="rc-pill">Démo · Automatisation</span>
+                <div class="rc-mock">
+                  <small>RÉNOVATION HABITAT</small>
+                  <strong>IdeeRenov</strong>
+                </div>
+              </div>
+              <div class="rc-foot">
+                <div>
+                  <h3>IdeeRenov</h3>
+                  <span>Acquisition &amp; devis auto</span>
+                </div>
+                <span class="rc-open">Voir ↗</span>
+              </div>
+            </article>
+
+            <!-- Carte 3 : Lorano TCG -->
+            <article
+              class="ring-card"
+              data-index="2"
+              data-title="Lorano TCG"
+              data-tag="DÉMO STUDIO · E-COMMERCE &amp; CATALOGUE"
+              data-location="France"
+              data-desc="Boutique spécialisée dans les cartes à collectionner (Pokémon, One Piece). Interface sombre contrastée, filtrage instantané par série et module d'estimation pour le rachat de collections."
+              data-features="Catalogue filtrable ultra-rapide, Module de rachat connecté, Interface haute conversion"
+              data-accent="#8B7CFF"
+            >
+              <div class="rc-visual rc-tcg">
+                <span class="rc-pill">Démo · E-Commerce</span>
+                <div class="rc-mock">
+                  <small>POKÉMON · ONE PIECE</small>
+                  <strong>Lorano TCG</strong>
+                </div>
+              </div>
+              <div class="rc-foot">
+                <div>
+                  <h3>Lorano TCG</h3>
+                  <span>Boutique &amp; rachat cartes</span>
+                </div>
+                <span class="rc-open">Voir ↗</span>
+              </div>
+            </article>
+
+            <!-- Places libres : mènent au formulaire. Remplacez-les par vos vrais clients au fur et à mesure. -->
+            <article class="ring-card ring-slot" data-slot="1">
+              <div class="rc-visual rc-slot">
+                <span class="rc-pill">Prochaine démo</span>
+                <div class="rc-mock"><small>VOTRE SECTEUR</small><strong>Votre site ici</strong></div>
+              </div>
+              <div class="rc-foot"><div><h3>Et si c’était vous ?</h3><span>Réservez un échange gratuit</span></div><span class="rc-open">Parler ↗</span></div>
+            </article>
+
+            <article class="ring-card ring-slot" data-slot="1">
+              <div class="rc-visual rc-slot">
+                <span class="rc-pill">Prochaine démo</span>
+                <div class="rc-mock"><small>VOS TÂCHES RÉPÉTITIVES</small><strong>Zéro saisie manuelle</strong></div>
+              </div>
+              <div class="rc-foot"><div><h3>Gagnez du temps</h3><span>On automatise vos demandes</span></div><span class="rc-open">Parler ↗</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="ring-controls">
+          <button type="button" class="ring-btn" id="ringPrev" aria-label="Projet précédent">←</button>
+          <span class="ring-hint">SCROLLEZ OU CLIQUEZ SUR UN PROJET</span>
+          <button type="button" class="ring-btn" id="ringNext" aria-label="Projet suivant">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : EXPERTISES -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal-scroll">
+          <span class="mono-tag">// EXPERTISES AGENCE WEB</span>
+          <h2>Un design mémorable.<br>Une mécanique sans friction.</h2>
+          <p>En tant qu’agence web dans les Landes et en Aquitaine, nous concevons des sites rapides qui travaillent pour votre croissance.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card card-featured reveal-scroll" style="--delay:0.05s">
+            <div>
+              <span class="card-index">01 / DESIGN &amp; DÉVELOPPEMENT</span>
+              <h3>Sites web sur mesure &amp; SEO</h3>
+              <p>Codés proprement en HTML, CSS et JavaScript sans thèmes lourds. Vitesse maximale, animations fluides et structure pensée pour positionner votre entreprise sur Google.</p>
+            </div>
+            <div class="card-metrics">
+              <div><strong>0</strong><span>Thème ou plugin lourd</span></div>
+              <div><strong>100%</strong><span>Sur mesure</span></div>
+              <div><strong>SEO</strong><span>Local &amp; National</span></div>
+            </div>
+          </article>
+
+          <article class="bento-card reveal-scroll" style="--delay:0.15s">
+            <div>
+              <span class="card-index">02 / AUTOMATISATIONS</span>
+              <h3>Zéro saisie manuelle</h3>
+              <p>Connexion directe entre votre site et vos e-mails : chaque prospect est enregistré dans votre outil de suivi et reçoit sa confirmation automatiquement.</p>
+            </div>
+            <div class="wf-chain">
+              <span>Formulaire</span> <i>→</i> <span class="active">Suivi auto</span> <i>→</i> <span>E-mail Client</span>
+            </div>
+          </article>
+
+          <article class="bento-card card-wide reveal-scroll" style="--delay:0.25s">
+            <div>
+              <span class="card-index">03 / ACCOMPAGNEMENT CONTINU</span>
+              <h3>Hébergement, sécurité &amp; évolutions</h3>
+              <p>Certificat SSL, mises à jour, sauvegardes et ajout de nouvelles pages au fil de votre activité : vous gardez l’esprit libre.</p>
+            </div>
+            <a href="#contact" class="btn-outline">Demander un devis →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION : LA DIFFÉRENCE -->
+    <section class="section" id="difference">
+      <div class="container">
+        <div class="section-head reveal-scroll">
+          <span class="mono-tag">// LA DIFFÉRENCE LORANO</span>
+          <h2>Un site propre ne suffit plus. Il doit vous démarquer et travailler pour vous.</h2>
+          <p>La plupart des sites ressemblent à tous les autres. Voici ce qui change quand le site est pensé et codé pour votre entreprise.</p>
+        </div>
+        <div class="compare-grid">
+          <article class="cmp-card reveal-scroll" style="--delay:0.05s">
+            <span class="cmp-tag">Site bricolé</span>
+            <h3>Il existe, mais il ne vend pas</h3>
+            <ul class="cmp-list cmp-no">
+              <li>Lent et mal affiché sur mobile</li>
+              <li>Image peu crédible</li>
+              <li>Demandes perdues ou oubliées</li>
+              <li>Personne à qui poser une question</li>
+            </ul>
+          </article>
+          <article class="cmp-card reveal-scroll" style="--delay:0.15s">
+            <span class="cmp-tag">Site sur thème</span>
+            <h3>Propre, mais interchangeable</h3>
+            <ul class="cmp-list cmp-mid">
+              <li>Ressemble à des milliers d’autres</li>
+              <li>Plugins lourds, ralentis</li>
+              <li>Peu de différenciation</li>
+              <li>Automatisations en option</li>
+            </ul>
+          </article>
+          <article class="cmp-card cmp-best reveal-scroll" style="--delay:0.25s">
+            <span class="cmp-tag">Site Lorano</span>
+            <h3>Unique, rapide, qui travaille pour vous</h3>
+            <ul class="cmp-list cmp-yes">
+              <li>Design à l’image de votre marque</li>
+              <li>Codé à la main, léger et rapide</li>
+              <li>Demandes traitées automatiquement</li>
+              <li>Un seul interlocuteur, du début à la fin</li>
+              <li>Suivi après la mise en ligne</li>
+            </ul>
+            <a href="#contact" class="btn-vermilion cmp-cta"><span>PARLONS DE VOTRE PROJET</span><span class="btn-arrow">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : MÉTHODE -->
+    <section class="section section-alt" id="methode">
+      <div class="container">
+        <div class="section-head reveal-scroll">
+          <span class="mono-tag">// MÉTHODE STUDIO</span>
+          <h2>De l’idée à la mise en ligne en 4 étapes</h2>
+          <p>Un processus transparent où vous validez chaque avancée sans vous soucier de la technique.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-item reveal-scroll" style="--delay:0.05s">
+            <span class="step-num">01</span>
+            <h3>Cadrage &amp; Stratégie</h3>
+            <p>Analyse de votre activité, de votre positionnement (Landes, Aquitaine ou national) et des tâches à automatiser.</p>
+          </div>
+          <div class="step-item reveal-scroll" style="--delay:0.15s">
+            <span class="step-num">02</span>
+            <h3>Direction Artistique</h3>
+            <p>Création d’une maquette interactive sur mesure alignée avec votre identité visuelle.</p>
+          </div>
+          <div class="step-item reveal-scroll" style="--delay:0.25s">
+            <span class="step-num">03</span>
+            <h3>Code &amp; Automatisations</h3>
+            <p>Développement responsive, branchement des formulaires, notifications e-mail et outils métiers.</p>
+          </div>
+          <div class="step-item reveal-scroll" style="--delay:0.35s">
+            <span class="step-num">04</span>
+            <h3>Mise en ligne &amp; SEO</h3>
+            <p>Déploiement sécurisé HTTPS sur votre domaine, indexation Google Search Console et suivi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro reveal-scroll">
+          <span class="mono-tag">// QUESTIONS FRÉQUENTES</span>
+          <h2>Tout ce qu’il faut savoir</h2>
+          <p>Une question sur la création de votre site ou sur nos tarifs ? Écrivez-nous ci-dessous.</p>
+        </div>
+
+        <div class="faq-list reveal-scroll" style="--delay:0.1s">
+          <details>
+            <summary>Combien de temps faut-il pour créer mon site web ?</summary>
+            <p>Comptez entre 2 et 5 semaines selon le nombre de pages et les automatisations souhaitées. Le planning précis est établi dès le devis.</p>
+          </details>
+          <details>
+            <summary>Travaillez-vous uniquement dans les Landes et en Aquitaine ?</summary>
+            <p>Lorano est une agence web implantée dans les Landes (Aquitaine). Nous accompagnons aussi bien les entreprises locales (Mont-de-Marsan, Dax, Côte Landaise, Bordeaux, Pays Basque) que des clients partout en France.</p>
+          </details>
+          <details>
+            <summary>Le site sera-t-il bien référencé sur Google ?</summary>
+            <p>Oui : structure sémantique optimisée, balises Schema.org, temps de chargement ultra-rapide, compatibilité mobile parfaite et configuration de votre sitemap pour Google.</p>
+          </details>
+          <details>
+            <summary>Quels sont vos tarifs ?</summary>
+            <p>Chaque projet fait l’objet d’un devis gratuit et détaillé sous 24 h ouvrées selon vos objectifs précis, sans frais cachés.</p>
+          </details>
+          <details>
+            <summary>Que se passe-t-il après la mise en ligne ?</summary>
+            <p>Je reste votre interlocuteur : corrections, nouvelles pages, mises à jour et vérification que les automatisations tournent toujours. Vous n’avez personne d’autre à chercher.</p>
+          </details>
+          <details>
+            <summary>Dois-je fournir les textes et les images ?</summary>
+            <p>Vous pouvez, mais ce n’est pas obligatoire. On vous guide sur ce qu’il faut montrer et on vous aide à structurer vos textes pour qu’ils donnent envie de vous contacter.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 : CONTACT -->
+    <section class="section container" id="contact">
+      <div class="cta-box reveal-scroll">
+        <div class="cta-copy">
+          <span class="mono-tag">// DÉMARRER UN PROJET</span>
+          <h2>Prêt à donner une nouvelle dimension à votre présence en ligne ?</h2>
+          <p>Décrivez votre besoin ci-contre. Nous étudions votre projet et vous répondons avec une proposition claire sous 24 h ouvrées.</p>
+          <ul class="cta-points"><li>Devis gratuit et sans engagement</li><li>Réponse sous 24 h ouvrées</li><li>Un seul interlocuteur</li></ul>
+          <a href="mailto:contact@lorano.fr" class="cta-mail">contact@lorano.fr</a>
+        </div>
+
+        <form class="cta-form" id="contactForm" novalidate>
+          <div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="field">
+            <label for="nom">Votre nom</label>
+            <input id="nom" name="nom" type="text" autocomplete="name" placeholder="Ex : Camille Laurent" required>
+          </div>
+          <div class="field">
+            <label for="email">Votre e-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="camille@entreprise.fr" required>
+          </div>
+          <div class="field">
+            <label for="besoin">Votre projet</label>
+            <select id="besoin" name="besoin">
+              <option value="site">Création / Refonte de site web</option>
+              <option value="auto">Automatisations sur mesure</option>
+              <option value="complet">Site web + Automatisations</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Quelques mots sur votre activité</label>
+            <textarea id="message" name="message" rows="3" placeholder="Parlez-nous de votre entreprise et de vos objectifs..."></textarea>
+          </div>
+          <button type="submit" class="btn-vermilion btn-full">ENVOYER MA DEMANDE →</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-left">
+      <a href="/" class="studio-logo" aria-label="Lorano — Recharger le site">lorano<span class="logo-reg">®</span></a>
+      <p>Agence web &amp; automatisations sur mesure — Landes, Aquitaine (France).</p>
+    </div>
+    <div class="footer-right">
+      <a href="#projets">Portfolio</a>
+      <a href="#services">Expertises</a>
+      <a href="#contact">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <button type="button" class="footer-cookie-btn" id="openCookieModal">Gestion des cookies</button>
+      <span>© 2026 Lorano</span>
+    </div>
+  </footer>
+  <div class="mega" aria-hidden="true">lorano</div>
+
+  <!-- MODALE APERÇU PROJET (au clic sur l'anneau 3D) -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="project-modal-card">
+      <button type="button" class="pm-close" id="pmClose" aria-label="Fermer l'aperçu">✕</button>
+      <div class="pm-banner" id="pmBanner">
+        <span class="pm-tag" id="pmTag">DÉMO STUDIO</span>
+        <span class="pm-loc" id="pmLoc">Aquitaine</span>
+      </div>
+      <div class="pm-body">
+        <h3 id="pmTitle">Titre du projet</h3>
+        <p id="pmDesc">Description détaillée du projet.</p>
+        <ul class="pm-features" id="pmFeatures"></ul>
+        <div class="pm-actions">
+          <button type="button" class="btn-vermilion" id="pmCta">JE VEUX UN PROJET SIMILAIRE →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE PRÉFÉRENCES DE SUIVI / COOKIES (Conforme RGPD / CNIL) -->
+  <div class="cookie-overlay" id="cookieOverlay" aria-hidden="true">
+    <div class="cookie-card" role="dialog" aria-modal="true" aria-labelledby="cookieTitle">
+      <h2 class="cookie-title" id="cookieTitle">Vos préférences de suivi</h2>
+      <p class="cookie-desc">
+        Nous mesurons l’audience du site et l’efficacité de nos campagnes. Rien n’est déposé sans votre accord, et vous pouvez changer d’avis à tout moment.
+      </p>
+
+      <!-- Panneau détaillé (masqué par défaut, ouvert via "Personnaliser") -->
+      <div class="cookie-details" id="cookieDetails" hidden>
+        <div class="cookie-row">
+          <div class="cookie-row-head">
+            <strong>Strictement nécessaires</strong>
+            <span class="cookie-always">Toujours actifs</span>
+          </div>
+          <p>Indispensables au fonctionnement du site et à sa sécurité. Ils ne servent à aucun suivi et restent toujours actifs.</p>
+        </div>
+
+        <div class="cookie-row">
+          <div class="cookie-row-head">
+            <label for="toggleAudience"><strong>Mesure d’audience</strong></label>
+            <label class="switch">
+              <input type="checkbox" id="toggleAudience">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p>Compter les visites et comprendre quelles pages sont consultées, pour améliorer le site. Statistiques agrégées.</p>
+        </div>
+
+        <div class="cookie-row">
+          <div class="cookie-row-head">
+            <label for="toggleAds"><strong>Publicité</strong></label>
+            <label class="switch">
+              <input type="checkbox" id="toggleAds">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p>Mesurer les résultats de nos campagnes Google Ads et adapter les annonces qui vous sont présentées ailleurs sur le web.</p>
+        </div>
+      </div>
+
+      <div class="cookie-buttons">
+        <button type="button" class="ck-btn ck-reject" id="ckRejectAll">Tout refuser</button>
+        <button type="button" class="ck-btn ck-accept" id="ckAcceptAll">Tout accepter</button>
+      </div>
+
+      <div class="cookie-footer-action">
+        <button type="button" class="ck-link" id="ckCustomize">Personnaliser</button>
+        <button type="button" class="ck-link" id="ckSaveCustom" hidden>Enregistrer mes choix</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
