@@ -1334,3 +1334,13 @@ a {
   opacity: 0;
   transition: opacity 0.25s ease;
 }
+
+body.has-page-glow .page-glow {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .page-glow {
+    display: none;
+  }
+}
