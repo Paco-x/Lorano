@@ -1,5 +1,45 @@
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Navbar au scroll
+  // Lueur globale qui suit la souris même hors des cartes
+  if (
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    const glow = document.createElement('div');
+    glow.className = 'page-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.prepend(glow);
+    document.body.classList.add('has-page-glow');
+
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.25;
+    let curX = targetX;
+    let curY = targetY;
+    let rafId = null;
+
+    const stepGlow = () => {
+      curX += (targetX - curX) * 0.16;
+      curY += (targetY - curY) * 0.16;
+      glow.style.setProperty('--gx', `${curX.toFixed(1)}px`);
+      glow.style.setProperty('--gy', `${curY.toFixed(1)}px`);
+
+      if (Math.abs(targetX - curX) > 0.4 || Math.abs(targetY - curY) > 0.4) {
+        rafId = requestAnimationFrame(stepGlow);
+      } else {
+        rafId = null;
+      }
+    };
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!rafId) rafId = requestAnimationFrame(stepGlow);
+      },
+      { passive: true }
+    );
+  }
   const navbar = document.querySelector('.navbar');
   const handleNavbar = () => {
     if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 24);
