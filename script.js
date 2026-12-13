@@ -73,16 +73,32 @@ document.addEventListener('DOMContentLoaded', () => {
   let dragStartX = 0;
   let dragDistance = 0;
 
-  const layoutRing = () => {
-    if (!ringCards.length) return;
+  // Orbite elliptique : les cartes lointaines sont plus petites, plus floues et plus transparentes
+  let ringRx = 420;
+  let ringRy = 70;
+  const renderRing = () => {
     const total = ringCards.length;
+    if (!total) return;
     const step = 360 / total;
-    const cardW = window.innerWidth < 600 ? 250 : 310;
-    const radius = Math.max(230, Math.round((cardW / 2) / Math.tan(Math.PI / total) * 1.3));
-
     ringCards.forEach((card, idx) => {
-      card.style.transform = `rotateY(${idx * step}deg) translateZ(${radius}px)`;
+      const th = ((idx * step + currentAngle) * Math.PI) / 180;
+      const c = Math.cos(th);
+      const d = (1 + c) / 2; // 1 = devant, 0 = tout au fond
+      const x = Math.sin(th) * ringRx;
+      const y = c * ringRy;
+      const sc = 0.5 + 0.5 * d;
+      card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+      card.style.opacity = (0.08 + 0.92 * Math.pow(d, 1.8)).toFixed(3);
+      card.style.filter = `blur(${((1 - d) * 3).toFixed(1)}px)`;
+      card.style.zIndex = String(Math.round(d * 100));
+      card.style.pointerEvents = d > 0.62 ? 'auto' : 'none';
     });
+  };
+
+  const layoutRing = () => {
+    ringRx = Math.min(window.innerWidth * 0.34, 520);
+    ringRy = window.innerWidth < 600 ? 40 : 70;
+    renderRing();
   };
 
   layoutRing();
@@ -131,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const scrollAngle = reduceMotion ? 0 : -window.scrollY * 0.14;
       const targetAngle = scrollAngle + manualOffset;
       currentAngle += (targetAngle - currentAngle) * 0.08;
-      ringSpinner.style.transform = `rotateY(${currentAngle.toFixed(2)}deg)`;
+      renderRing();
       requestAnimationFrame(animateRing);
     }
     if ('IntersectionObserver' in window && ringViewport) {
@@ -228,6 +244,53 @@ document.addEventListener('DOMContentLoaded', () => {
     closeProjectModal();
     toggleDrawer(false);
   });
+
+  // Curseur personnalisé (souris uniquement, pas sur tactile)
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const dot = document.createElement('div');
+    const ring = document.createElement('div');
+    const label = document.createElement('span');
+    dot.className = 'cursor-dot';
+    ring.className = 'cursor-ring';
+    ring.appendChild(label);
+    document.body.append(ring, dot);
+    document.documentElement.classList.add('has-cursor');
+
+    let mx = -100, my = -100, rx = -100, ry = -100;
+    window.addEventListener('pointermove', (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      dot.classList.add('on');
+      ring.classList.add('on');
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => {
+      dot.classList.remove('on');
+      ring.classList.remove('on');
+    });
+
+    (function followCursor() {
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+      requestAnimationFrame(followCursor);
+    })();
+
+    const labels = { view: 'VOIR', cta: 'PARLER', drag: 'GLISSER' };
+    document.addEventListener('pointerover', (e) => {
+      const t = e.target;
+      if (!(t instanceof Element)) return;
+      const card = t.closest('.ring-card');
+      let state = '';
+      if (t.closest('input, textarea, select')) state = 'field';
+      else if (card && card.style.pointerEvents !== 'none') state = card.dataset.slot ? 'cta' : 'view';
+      else if (t.closest('a, button, summary, label')) state = 'link';
+      else if (t.closest('#ringViewport')) state = 'drag';
+      ring.dataset.state = state;
+      dot.classList.toggle('off', state === 'field');
+      label.textContent = labels[state] || '';
+    });
+  }
 
   // Lueur qui suit la souris sur les cartes
   document.querySelectorAll('.bento-card, .step-item, .cmp-card').forEach((el) => {
