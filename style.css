@@ -1008,6 +1008,12 @@ a {
   color: var(--ink);
 }
 
+.pm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
 /* ================= MODALE COOKIES (Reproduction fidèle) ================= */
 .cookie-overlay {
   position: fixed;
