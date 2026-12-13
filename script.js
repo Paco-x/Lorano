@@ -295,6 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const pmFeatures = document.getElementById('pmFeatures');
   const pmBanner = document.getElementById('pmBanner');
   const pmCta = document.getElementById('pmCta');
+  const pmLive = document.getElementById('pmLive');
 
   const closeProjectModal = () => {
     if (!projectModal) return;
@@ -339,6 +340,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
+      const liveUrl = card.dataset.url || '';
+      if (pmLive) {
+        if (liveUrl) {
+          pmLive.href = liveUrl;
+          pmLive.hidden = false;
+        } else {
+          pmLive.hidden = true;
+        }
+      }
       projectModal.classList.add('open');
       projectModal.setAttribute('aria-hidden', 'false');
       if (pmClose) pmClose.focus();
