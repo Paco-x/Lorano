@@ -1321,27 +1321,16 @@ a {
 .chat-note { padding: .6rem 1rem; border-top: 1px solid rgba(255,255,255,.12); font-size: .72rem; color: rgba(250,247,242,.7); }
 .chat-note a { color: #fff; text-decoration: underline; }
 
-/* Lueur globale qui suit la souris sur toute la page */
 .page-glow {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1;
   background: radial-gradient(
-    520px circle at var(--gx, 50%) var(--gy, 20%),
-    rgba(255, 61, 0, 0.085),
-    transparent 65%
+    620px circle at var(--gx, 50%) var(--gy, 20%),
+    rgba(255, 61, 0, 0.16),
+    transparent 68%
   );
   opacity: 0;
   transition: opacity 0.25s ease;
-}
-
-body.has-page-glow .page-glow {
-  opacity: 1;
-}
-
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .page-glow {
-    display: none;
-  }
 }
