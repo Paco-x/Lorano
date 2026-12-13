@@ -77,7 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!ringCards.length) return;
     const total = ringCards.length;
     const step = 360 / total;
-    const radius = window.innerWidth < 600 ? 255 : 410;
+    const cardW = window.innerWidth < 600 ? 250 : 310;
+    const radius = Math.max(230, Math.round((cardW / 2) / Math.tan(Math.PI / total) * 1.3));
 
     ringCards.forEach((card, idx) => {
       card.style.transform = `rotateY(${idx * step}deg) translateZ(${radius}px)`;
@@ -123,14 +124,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Boucle fluide liant le scroll de la page à la rotation 3D
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ringRunning = false;
     function animateRing() {
-      const scrollAngle = -window.scrollY * 0.14;
+      if (!ringRunning) return;
+      const scrollAngle = reduceMotion ? 0 : -window.scrollY * 0.14;
       const targetAngle = scrollAngle + manualOffset;
       currentAngle += (targetAngle - currentAngle) * 0.08;
       ringSpinner.style.transform = `rotateY(${currentAngle.toFixed(2)}deg)`;
       requestAnimationFrame(animateRing);
     }
-    requestAnimationFrame(animateRing);
+    if ('IntersectionObserver' in window && ringViewport) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting && !ringRunning) { ringRunning = true; requestAnimationFrame(animateRing); }
+          else if (!en.isIntersecting) { ringRunning = false; }
+        });
+      }).observe(ringViewport);
+    } else {
+      ringRunning = true;
+      requestAnimationFrame(animateRing);
+    }
   }
 
   // 6. Modale Aperçu Projet (au clic sur une carte de l'anneau)
@@ -151,8 +165,17 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   ringCards.forEach((card) => {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+    });
     card.addEventListener('click', () => {
       if (dragDistance > 8) return; // Ignore si l'utilisateur était en train de glisser
+      if (card.dataset.slot) {
+        if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
       if (!projectModal) return;
 
       const title = card.dataset.title || '';
@@ -180,6 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       projectModal.classList.add('open');
       projectModal.setAttribute('aria-hidden', 'false');
+      if (pmClose) pmClose.focus();
     });
   });
 
@@ -197,6 +221,22 @@ document.addEventListener('DOMContentLoaded', () => {
       contactSection.scrollIntoView({ behavior: 'smooth' });
     });
   }
+
+  // Touche Échap : ferme la modale projet et le menu
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    closeProjectModal();
+    toggleDrawer(false);
+  });
+
+  // Lueur qui suit la souris sur les cartes
+  document.querySelectorAll('.bento-card, .step-item, .cmp-card').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
 
   // 7. Modale Cookies (Vos préférences de suivi)
   const STORAGE_KEY = 'lorano_cookie_consent';
@@ -288,13 +328,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (form && statusEl) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (form.website && form.website.value) return; // anti-spam (champ piège)
       const submitBtn = form.querySelector('button[type="submit"]');
       const nom = form.nom.value.trim();
       const email = form.email.value.trim();
       const besoin = form.besoin.options[form.besoin.selectedIndex].text;
       const message = form.message.value.trim();
 
-      if (!nom || !email || !email.includes('@')) {
+      if (!nom || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
         statusEl.style.color = '#FF5722';
         statusEl.textContent = 'Merci d’indiquer votre nom et une adresse e-mail valide.';
         return;
