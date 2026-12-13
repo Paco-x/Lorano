@@ -327,52 +327,6 @@ document.addEventListener('DOMContentLoaded', () => {
     toggleDrawer(false);
   });
 
-  // Curseur personnalisé (souris uniquement, pas sur tactile)
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const dot = document.createElement('div');
-    const ring = document.createElement('div');
-    const label = document.createElement('span');
-    dot.className = 'cursor-dot';
-    ring.className = 'cursor-ring';
-    ring.appendChild(label);
-    document.body.append(ring, dot);
-    document.documentElement.classList.add('has-cursor');
-
-    let mx = -100, my = -100, rx = -100, ry = -100;
-    window.addEventListener('pointermove', (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-      dot.classList.add('on');
-      ring.classList.add('on');
-    }, { passive: true });
-    document.documentElement.addEventListener('mouseleave', () => {
-      dot.classList.remove('on');
-      ring.classList.remove('on');
-    });
-
-    (function followCursor() {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-      ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
-      requestAnimationFrame(followCursor);
-    })();
-
-    const labels = { view: 'VOIR', cta: 'PARLER', drag: 'GLISSER' };
-    document.addEventListener('pointerover', (e) => {
-      const t = e.target;
-      if (!(t instanceof Element)) return;
-      const card = t.closest('.ring-card');
-      let state = '';
-      if (t.closest('input, textarea, select')) state = 'field';
-      else if (card && card.style.pointerEvents !== 'none') state = card.dataset.slot ? 'cta' : 'view';
-      else if (t.closest('a, button, summary, label')) state = 'link';
-      else if (t.closest('#ringViewport')) state = 'drag';
-      ring.dataset.state = state;
-      dot.classList.toggle('off', state === 'field');
-      label.textContent = labels[state] || '';
-    });
-  }
 
   // Lueur qui suit la souris sur les cartes
   document.querySelectorAll('.bento-card, .step-item, .cmp-card').forEach((el) => {
