@@ -1,34 +1,51 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Navbar dynamique au scroll
+  // 1. Navbar au scroll
   const navbar = document.querySelector('.navbar');
   const handleNavbar = () => {
-    if (navbar) {
-      navbar.classList.toggle('scrolled', window.scrollY > 24);
-    }
+    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 24);
   };
   handleNavbar();
   window.addEventListener('scroll', handleNavbar, { passive: true });
 
-  // 2. Menu mobile (Burger)
+  // 2. Menu mobile / plein écran
   const burger = document.getElementById('burger');
   const drawer = document.getElementById('drawer');
-  if (burger && drawer) {
-    burger.addEventListener('click', () => {
-      const isOpen = drawer.classList.toggle('open');
-      burger.setAttribute('aria-expanded', String(isOpen));
-      drawer.setAttribute('aria-hidden', String(!isOpen));
-    });
+  const drawerClose = document.getElementById('drawerClose');
 
+  const toggleDrawer = (open) => {
+    if (!drawer || !burger) return;
+    drawer.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    drawer.setAttribute('aria-hidden', String(!open));
+  };
+
+  if (burger && drawer) {
+    burger.addEventListener('click', () => toggleDrawer(true));
+    if (drawerClose) drawerClose.addEventListener('click', () => toggleDrawer(false));
     drawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        drawer.classList.remove('open');
-        burger.setAttribute('aria-expanded', 'false');
-        drawer.setAttribute('aria-hidden', 'true');
-      });
+      link.addEventListener('click', () => toggleDrawer(false));
     });
   }
 
-  // 3. Révélation fluide des blocs au scroll (IntersectionObserver)
+  // 3. Prompt interactif dans le Hero -> pré-remplit le formulaire de contact
+  const heroPromptForm = document.getElementById('heroPromptForm');
+  const heroPromptInput = document.getElementById('heroPromptInput');
+  const contactMessage = document.getElementById('message');
+  const contactSection = document.getElementById('contact');
+
+  if (heroPromptForm && heroPromptInput && contactMessage && contactSection) {
+    heroPromptForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = heroPromptInput.value.trim();
+      if (text) {
+        contactMessage.value = text;
+      }
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => contactMessage.focus(), 550);
+    });
+  }
+
+  // 4. Révélation au scroll
   const revealElements = document.querySelectorAll('.reveal-scroll');
   const observer = new IntersectionObserver(
     (entries, obs) => {
@@ -39,11 +56,231 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     },
-    { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
   );
   revealElements.forEach((el) => observer.observe(el));
 
-  // 4. Envoi réel du formulaire vers Google Sheets + Gmail
+  // 5. Anneau 3D de projets (tourne avec le scroll + drag + clic modale)
+  const ringViewport = document.getElementById('ringViewport');
+  const ringSpinner = document.getElementById('ringSpinner');
+  const ringCards = document.querySelectorAll('.ring-card');
+  const ringPrev = document.getElementById('ringPrev');
+  const ringNext = document.getElementById('ringNext');
+
+  let manualOffset = 0;
+  let currentAngle = 0;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragDistance = 0;
+
+  const layoutRing = () => {
+    if (!ringCards.length) return;
+    const total = ringCards.length;
+    const step = 360 / total;
+    const radius = window.innerWidth < 600 ? 255 : 410;
+
+    ringCards.forEach((card, idx) => {
+      card.style.transform = `rotateY(${idx * step}deg) translateZ(${radius}px)`;
+    });
+  };
+
+  layoutRing();
+  window.addEventListener('resize', layoutRing, { passive: true });
+
+  if (ringSpinner && ringCards.length) {
+    const stepAngle = 360 / ringCards.length;
+
+    if (ringPrev) {
+      ringPrev.addEventListener('click', () => {
+        manualOffset += stepAngle;
+      });
+    }
+    if (ringNext) {
+      ringNext.addEventListener('click', () => {
+        manualOffset -= stepAngle;
+      });
+    }
+
+    // Glisser souris / tactile sur l'anneau
+    if (ringViewport) {
+      ringViewport.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragDistance = 0;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStartX;
+        dragStartX = e.clientX;
+        dragDistance += Math.abs(dx);
+        manualOffset += dx * 0.35;
+      });
+
+      window.addEventListener('pointerup', () => {
+        isDragging = false;
+      });
+    }
+
+    // Boucle fluide liant le scroll de la page à la rotation 3D
+    function animateRing() {
+      const scrollAngle = -window.scrollY * 0.14;
+      const targetAngle = scrollAngle + manualOffset;
+      currentAngle += (targetAngle - currentAngle) * 0.08;
+      ringSpinner.style.transform = `rotateY(${currentAngle.toFixed(2)}deg)`;
+      requestAnimationFrame(animateRing);
+    }
+    requestAnimationFrame(animateRing);
+  }
+
+  // 6. Modale Aperçu Projet (au clic sur une carte de l'anneau)
+  const projectModal = document.getElementById('projectModal');
+  const pmClose = document.getElementById('pmClose');
+  const pmTitle = document.getElementById('pmTitle');
+  const pmTag = document.getElementById('pmTag');
+  const pmLoc = document.getElementById('pmLoc');
+  const pmDesc = document.getElementById('pmDesc');
+  const pmFeatures = document.getElementById('pmFeatures');
+  const pmBanner = document.getElementById('pmBanner');
+  const pmCta = document.getElementById('pmCta');
+
+  const closeProjectModal = () => {
+    if (!projectModal) return;
+    projectModal.classList.remove('open');
+    projectModal.setAttribute('aria-hidden', 'true');
+  };
+
+  ringCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      if (dragDistance > 8) return; // Ignore si l'utilisateur était en train de glisser
+      if (!projectModal) return;
+
+      const title = card.dataset.title || '';
+      const tag = card.dataset.tag || '';
+      const loc = card.dataset.location || '';
+      const desc = card.dataset.desc || '';
+      const features = (card.dataset.features || '').split(',');
+      const accent = card.dataset.accent || '#FF3D00';
+
+      pmTitle.textContent = title;
+      pmTag.textContent = tag;
+      pmLoc.textContent = loc;
+      pmDesc.textContent = desc;
+      pmBanner.style.background = `linear-gradient(135deg, #16110F 0%, ${accent} 140%)`;
+
+      pmFeatures.innerHTML = '';
+      features.forEach((feat) => {
+        const clean = feat.trim();
+        if (clean) {
+          const li = document.createElement('li');
+          li.textContent = clean;
+          pmFeatures.appendChild(li);
+        }
+      });
+
+      projectModal.classList.add('open');
+      projectModal.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  if (pmClose) pmClose.addEventListener('click', closeProjectModal);
+  if (projectModal) {
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+  }
+  if (pmCta && contactSection && contactMessage) {
+    pmCta.addEventListener('click', () => {
+      const chosenProject = pmTitle ? pmTitle.textContent : '';
+      closeProjectModal();
+      contactMessage.value = `Bonjour, je souhaite un site dans l'esprit du projet "${chosenProject}".`;
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  // 7. Modale Cookies (Vos préférences de suivi)
+  const STORAGE_KEY = 'lorano_cookie_consent';
+  const cookieOverlay = document.getElementById('cookieOverlay');
+  const cookieDetails = document.getElementById('cookieDetails');
+  const ckCustomize = document.getElementById('ckCustomize');
+  const ckSaveCustom = document.getElementById('ckSaveCustom');
+  const ckRejectAll = document.getElementById('ckRejectAll');
+  const ckAcceptAll = document.getElementById('ckAcceptAll');
+  const toggleAudience = document.getElementById('toggleAudience');
+  const toggleAds = document.getElementById('toggleAds');
+  const openCookieModalBtn = document.getElementById('openCookieModal');
+
+  const showCookieBanner = (expanded = false) => {
+    if (!cookieOverlay) return;
+    cookieOverlay.classList.add('visible');
+    cookieOverlay.setAttribute('aria-hidden', 'false');
+    if (cookieDetails && ckCustomize && ckSaveCustom) {
+      cookieDetails.hidden = !expanded;
+      ckCustomize.hidden = expanded;
+      ckSaveCustom.hidden = !expanded;
+    }
+  };
+
+  const saveConsent = (prefs) => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        necessary: true,
+        audience: Boolean(prefs.audience),
+        ads: Boolean(prefs.ads),
+        updatedAt: new Date().toISOString()
+      })
+    );
+    if (cookieOverlay) {
+      cookieOverlay.classList.remove('visible');
+      cookieOverlay.setAttribute('aria-hidden', 'true');
+    }
+  };
+
+  // Vérifie si un choix existe déjà
+  const savedRaw = localStorage.getItem(STORAGE_KEY);
+  if (!savedRaw) {
+    setTimeout(() => showCookieBanner(false), 600);
+  } else {
+    try {
+      const parsed = JSON.parse(savedRaw);
+      if (toggleAudience) toggleAudience.checked = Boolean(parsed.audience);
+      if (toggleAds) toggleAds.checked = Boolean(parsed.ads);
+    } catch (_) {
+      showCookieBanner(false);
+    }
+  }
+
+  if (ckCustomize) {
+    ckCustomize.addEventListener('click', () => showCookieBanner(true));
+  }
+  if (ckRejectAll) {
+    ckRejectAll.addEventListener('click', () => {
+      if (toggleAudience) toggleAudience.checked = false;
+      if (toggleAds) toggleAds.checked = false;
+      saveConsent({ audience: false, ads: false });
+    });
+  }
+  if (ckAcceptAll) {
+    ckAcceptAll.addEventListener('click', () => {
+      if (toggleAudience) toggleAudience.checked = true;
+      if (toggleAds) toggleAds.checked = true;
+      saveConsent({ audience: true, ads: true });
+    });
+  }
+  if (ckSaveCustom) {
+    ckSaveCustom.addEventListener('click', () => {
+      saveConsent({
+        audience: toggleAudience ? toggleAudience.checked : false,
+        ads: toggleAds ? toggleAds.checked : false
+      });
+    });
+  }
+  if (openCookieModalBtn) {
+    openCookieModalBtn.addEventListener('click', () => showCookieBanner(true));
+  }
+
+  // 8. Envoi du formulaire vers Google Sheets + Gmail
   const form = document.getElementById('contactForm');
   const statusEl = document.getElementById('formStatus');
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwL1DSSa_FFSlB-V5Va9P53T-vNlbRSYAXAfIVjJ_i2Nr4lwxyvu6mSHPDMZnzyIMEH6Q/exec';
@@ -58,14 +295,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const message = form.message.value.trim();
 
       if (!nom || !email || !email.includes('@')) {
-        statusEl.style.color = '#C0392B';
+        statusEl.style.color = '#FF5722';
         statusEl.textContent = 'Merci d’indiquer votre nom et une adresse e-mail valide.';
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Envoi en cours...';
-      statusEl.style.color = '#5E5D5A';
+      submitBtn.textContent = 'ENVOI EN COURS...';
+      statusEl.style.color = '#A69F98';
       statusEl.textContent = '';
 
       try {
@@ -76,49 +313,16 @@ document.addEventListener('DOMContentLoaded', () => {
           body: JSON.stringify({ nom, email, besoin, message })
         });
 
-        statusEl.style.color = '#466118';
+        statusEl.style.color = '#B8D358';
         statusEl.textContent = `Merci ${nom} ! Votre demande est enregistrée (un e-mail de confirmation vient de vous être envoyé).`;
         form.reset();
       } catch (error) {
-        statusEl.style.color = '#C0392B';
+        statusEl.style.color = '#FF5722';
         statusEl.textContent = 'Une erreur est survenue. Écrivez-nous directement à contact@lorano.fr.';
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Envoyer ma demande';
+        submitBtn.textContent = 'ENVOYER MA DEMANDE →';
       }
     });
-  }
-
-  // 5. Animation autonome continue des formes 3D
-  const floatGroups = document.querySelectorAll(
-    '.anim-float-1, .anim-float-2, .anim-float-3, .anim-float-4, .anim-float-5'
-  );
-
-  if (floatGroups.length > 0) {
-    const items = Array.from(floatGroups).map((el, i) => ({
-      el,
-      baseTransform: el.getAttribute('transform') || '',
-      phase: i * 1.3,
-      speed: 1.1 + (i % 3) * 0.25
-    }));
-
-    const startTime = performance.now();
-
-    function animateShapes(now) {
-      const t = (now - startTime) / 1000;
-
-      items.forEach(({ el, baseTransform, phase, speed }) => {
-        const dy = Math.sin(t * speed + phase) * 14;
-        const dx = Math.cos(t * (speed * 0.7) + phase) * 7;
-        const rot = Math.sin(t * (speed * 0.8) + phase) * 8;
-        const anim = `translate(${dx.toFixed(1)}, ${dy.toFixed(1)}) rotate(${rot.toFixed(1)})`;
-
-        el.setAttribute('transform', baseTransform ? `${baseTransform} ${anim}` : anim);
-      });
-
-      requestAnimationFrame(animateShapes);
-    }
-
-    requestAnimationFrame(animateShapes);
   }
 });
