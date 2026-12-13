@@ -107,7 +107,7 @@ a {
   font-family: var(--font-display);
   font-weight: 800;
   font-size: 1.75rem;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.015em;
   color: var(--accent);
   display: inline-flex;
   align-items: flex-start;
