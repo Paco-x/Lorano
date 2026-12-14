@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 4. Révélation au scroll
-  const revealElements = document.querySelectorAll('.reveal-scroll');
+  const revealElements = document.querySelectorAll('.reveal-scroll, .stamp-slam');
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -181,6 +181,39 @@ document.addEventListener('DOMContentLoaded', () => {
     { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
   );
   revealElements.forEach((el) => observer.observe(el));
+
+  // 4b. Planche d'objets : les dessins se tracent avec le scroll (transition hero → projets)
+  const platesRow = document.getElementById('platesRow');
+  if (platesRow) {
+    const plates = [...platesRow.querySelectorAll('.plate')];
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = false;
+    let ticking = false;
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const top = platesRow.getBoundingClientRect().top;
+      // 0 quand la planche entre par le bas, 1 quand elle atteint ~45 % de l'écran
+      const base = clamp01((vh * 0.95 - top) / (vh * 0.5));
+      plates.forEach((p, i) => {
+        const d = clamp01(base * 1.6 - i * 0.15);
+        p.style.setProperty('--draw', d.toFixed(3));
+      });
+    };
+    const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    if (reduce) {
+      plates.forEach((p) => p.style.setProperty('--draw', '1'));
+    } else {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible) request();
+      }, { rootMargin: '10% 0px' }).observe(platesRow);
+      window.addEventListener('scroll', () => { if (visible) request(); }, { passive: true });
+      window.addEventListener('resize', request);
+      update();
+    }
+  }
 
   // 5. Anneau 3D de projets (tourne avec le scroll + drag + clic modale)
   const ringViewport = document.getElementById('ringViewport');
@@ -394,15 +427,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 
-  // Lueur qui suit la souris sur les cartes
-  document.querySelectorAll('.bento-card, .step-item, .cmp-card').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-
   // 7. Modale Cookies (Vos préférences de suivi)
   const STORAGE_KEY = 'lorano_cookie_consent';
   const cookieOverlay = document.getElementById('cookieOverlay');
@@ -522,6 +546,13 @@ document.addEventListener('DOMContentLoaded', () => {
         statusEl.style.color = '#B8D358';
         statusEl.textContent = `Merci ${nom} ! Votre demande est enregistrée (un e-mail de confirmation vient de vous être envoyé).`;
         form.reset();
+        const recu = document.getElementById('stampRecu');
+        if (recu) {
+          recu.classList.remove('is-stamped');
+          void recu.offsetWidth;
+          recu.classList.add('is-stamped');
+          setTimeout(() => recu.classList.remove('is-stamped'), 6000);
+        }
       } catch (error) {
         statusEl.style.color = '#FF5722';
         statusEl.textContent = 'Une erreur est survenue. Écrivez-nous directement à contact@lorano.fr.';

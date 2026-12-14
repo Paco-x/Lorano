@@ -99,6 +99,17 @@
   </script>
 </head>
 <body>
+  <!-- Définitions SVG : encre de tampon (texture irrégulière) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05" result="holes"/>
+      <feComposite in="SourceGraphic" in2="holes" operator="in" result="speckled"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="1" seed="3" result="w"/>
+      <feDisplacementMap in="speckled" in2="w" scale="2.2"/>
+    </filter>
+  </svg>
+
   <a class="skip-link" href="#contact">Aller au formulaire de contact</a>
 
   <!-- Navigation Studio flottante (Inspiration Elias) -->
@@ -112,11 +123,9 @@
         <nav class="nav-links" aria-label="Navigation principale">
           <a href="#projets">PORTFOLIO</a>
           <span class="nav-dot">•</span>
-          <a href="#services">EXPERTISES</a>
-          <span class="nav-dot">•</span>
-          <a href="#methode">MÉTHODE</a>
-          <span class="nav-dot">•</span>
           <a href="#faq">FAQ</a>
+          <span class="nav-dot">•</span>
+          <a href="#contact">CONTACT</a>
         </nav>
 
         <a href="#contact" class="btn-vermilion">
@@ -136,9 +145,8 @@
   <div class="mobile-drawer" id="drawer" aria-hidden="true">
     <button class="drawer-close" id="drawerClose" aria-label="Fermer le menu">FERMER ✕</button>
     <a href="#projets">PORTFOLIO</a>
-    <a href="#services">EXPERTISES</a>
-    <a href="#methode">MÉTHODE</a>
     <a href="#faq">FAQ</a>
+    <a href="#contact">CONTACT</a>
     <a href="#contact" class="btn-vermilion">LANCER UN PROJET →</a>
   </div>
 
@@ -211,6 +219,61 @@
             <strong>RÉPONSE SOUS 24H</strong>
             <span>Devis gratuit &amp; sans engagement</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANCHE D'OBJETS : transition hero → projets (se dessine au scroll) -->
+    <section class="plates" id="planche" aria-label="Objets des Landes et du Pays basque">
+      <div class="container">
+        <p class="plates-head mono-tag">// PLANCHE N°40 · OBJETS TROUVÉS DANS LES LANDES</p>
+        <div class="plates-row" id="platesRow">
+          <figure class="plate" style="--i:0">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="ink">
+              <path pathLength="1" d="M10 78C8 48 38 30 64 31C92 32 110 54 104 78C90 92 28 94 10 78Z"/>
+              <path pathLength="1" d="M64 31L68 19"/>
+              <path pathLength="1" d="M16 82C40 94 82 94 100 80"/>
+              <path pathLength="1" d="M34 48C46 40 62 38 76 42"/>
+            </g></svg>
+            <figcaption><span>Pl. 01</span>Le béret</figcaption>
+          </figure>
+          <figure class="plate" style="--i:1">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="ink">
+              <path pathLength="1" d="M58 114C58 90 62 66 60 42"/>
+              <path pathLength="1" d="M66 114C66 90 66 70 64 46"/>
+              <path pathLength="1" d="M20 44C12 30 32 20 44 25C50 10 76 10 82 24C100 20 110 36 98 46C90 53 30 53 20 44Z"/>
+              <path pathLength="1" d="M60 70L40 54M62 82L84 60"/>
+              <path pathLength="1" d="M34 34C42 30 50 32 54 36M70 30C78 28 86 30 90 36"/>
+            </g></svg>
+            <figcaption><span>Pl. 02</span>Le pin maritime</figcaption>
+          </figure>
+          <figure class="plate" style="--i:2">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="ink" transform="rotate(-28 60 60)">
+              <path pathLength="1" d="M12 60C26 30 94 30 108 60C94 90 26 90 12 60Z"/>
+              <path pathLength="1" d="M26 60H94"/>
+              <path pathLength="1" d="M46 52V68M56 50V70M66 50V70M76 52V68"/>
+              <path pathLength="1" d="M18 52C26 46 28 74 18 68"/>
+            </g></svg>
+            <figcaption><span>Pl. 03</span>Le ballon de rugby</figcaption>
+          </figure>
+          <figure class="plate" style="--i:3">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="ink">
+              <path pathLength="1" d="M36 44C62 34 92 52 90 84C89 100 82 110 74 116C70 94 56 66 34 52C32 49 33 46 36 44Z"/>
+              <path pathLength="1" d="M36 44C32 32 28 24 20 20"/>
+              <path pathLength="1" d="M30 40C36 33 44 35 47 42"/>
+              <path pathLength="1" d="M62 56C74 62 80 72 80 86"/>
+            </g></svg>
+            <figcaption><span>Pl. 04</span>Le piment d’Espelette</figcaption>
+          </figure>
+          <figure class="plate" style="--i:4">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="ink" transform="rotate(32 60 60)">
+              <path pathLength="1" d="M60 2C72 22 76 50 75 84C74 100 69 111 60 116C51 111 46 100 45 84C44 50 48 22 60 2Z"/>
+              <path pathLength="1" d="M60 14V100"/>
+              <path pathLength="1" d="M60 92L52 106M60 92L68 106"/>
+              <path pathLength="1" d="M47 70H73"/>
+            </g></svg>
+            <figcaption><span>Pl. 05</span>La planche de surf</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -341,128 +404,11 @@
       </div>
     </section>
 
-    <!-- SECTION 3 : EXPERTISES -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-head reveal-scroll">
-          <span class="mono-tag">// EXPERTISES AGENCE WEB</span>
-          <h2>Un design mémorable.<br>Une mécanique sans friction.</h2>
-          <p>En tant qu’agence web dans les Landes et en Aquitaine, nous concevons des sites rapides qui travaillent pour votre croissance.</p>
-        </div>
-
-        <div class="bento-grid">
-          <article class="bento-card card-featured reveal-scroll" style="--delay:0.05s">
-            <div>
-              <span class="card-index">01 / DESIGN &amp; DÉVELOPPEMENT</span>
-              <h3>Sites web sur mesure &amp; SEO</h3>
-              <p>Codés proprement en HTML, CSS et JavaScript sans thèmes lourds. Vitesse maximale, animations fluides et structure pensée pour positionner votre entreprise sur Google.</p>
-            </div>
-            <div class="card-metrics">
-              <div><strong>0</strong><span>Thème ou plugin lourd</span></div>
-              <div><strong>100%</strong><span>Sur mesure</span></div>
-              <div><strong>SEO</strong><span>Local &amp; National</span></div>
-            </div>
-          </article>
-
-          <article class="bento-card reveal-scroll" style="--delay:0.15s">
-            <div>
-              <span class="card-index">02 / AUTOMATISATIONS</span>
-              <h3>Zéro saisie manuelle</h3>
-              <p>Connexion directe entre votre site et vos e-mails : chaque prospect est enregistré dans votre outil de suivi et reçoit sa confirmation automatiquement.</p>
-            </div>
-            <div class="wf-chain">
-              <span>Formulaire</span> <i>→</i> <span class="active">Suivi auto</span> <i>→</i> <span>E-mail Client</span>
-            </div>
-          </article>
-
-          <article class="bento-card card-wide reveal-scroll" style="--delay:0.25s">
-            <div>
-              <span class="card-index">03 / ACCOMPAGNEMENT CONTINU</span>
-              <h3>Hébergement, sécurité &amp; évolutions</h3>
-              <p>Certificat SSL, mises à jour, sauvegardes et ajout de nouvelles pages au fil de votre activité : vous gardez l’esprit libre.</p>
-            </div>
-            <a href="#contact" class="btn-outline">Demander un devis →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION : LA DIFFÉRENCE -->
-    <section class="section" id="difference">
-      <div class="container">
-        <div class="section-head reveal-scroll">
-          <span class="mono-tag">// LA DIFFÉRENCE LORANO</span>
-          <h2>Un site propre ne suffit plus. Il doit vous démarquer et travailler pour vous.</h2>
-          <p>La plupart des sites ressemblent à tous les autres. Voici ce qui change quand le site est pensé et codé pour votre entreprise.</p>
-        </div>
-        <div class="compare-grid">
-          <article class="cmp-card reveal-scroll" style="--delay:0.05s">
-            <span class="cmp-tag">Site bricolé</span>
-            <h3>Il existe, mais il ne vend pas</h3>
-            <ul class="cmp-list cmp-no">
-              <li>Lent et mal affiché sur mobile</li>
-              <li>Image peu crédible</li>
-              <li>Demandes perdues ou oubliées</li>
-              <li>Personne à qui poser une question</li>
-            </ul>
-          </article>
-          <article class="cmp-card reveal-scroll" style="--delay:0.15s">
-            <span class="cmp-tag">Site sur thème</span>
-            <h3>Propre, mais interchangeable</h3>
-            <ul class="cmp-list cmp-mid">
-              <li>Ressemble à des milliers d’autres</li>
-              <li>Plugins lourds, ralentis</li>
-              <li>Peu de différenciation</li>
-              <li>Automatisations en option</li>
-            </ul>
-          </article>
-          <article class="cmp-card cmp-best reveal-scroll" style="--delay:0.25s">
-            <span class="cmp-tag">Site Lorano</span>
-            <h3>Unique, rapide, qui travaille pour vous</h3>
-            <ul class="cmp-list cmp-yes">
-              <li>Design à l’image de votre marque</li>
-              <li>Codé à la main, léger et rapide</li>
-              <li>Demandes traitées automatiquement</li>
-              <li>Un seul interlocuteur, du début à la fin</li>
-              <li>Suivi après la mise en ligne</li>
-            </ul>
-            <a href="#contact" class="btn-vermilion cmp-cta"><span>PARLONS DE VOTRE PROJET</span><span class="btn-arrow">→</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4 : MÉTHODE -->
-    <section class="section section-alt" id="methode">
-      <div class="container">
-        <div class="section-head reveal-scroll">
-          <span class="mono-tag">// MÉTHODE STUDIO</span>
-          <h2>De l’idée à la mise en ligne en 4 étapes</h2>
-          <p>Un processus transparent où vous validez chaque avancée sans vous soucier de la technique.</p>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-item reveal-scroll" style="--delay:0.05s">
-            <span class="step-num">01</span>
-            <h3>Cadrage &amp; Stratégie</h3>
-            <p>Analyse de votre activité, de votre positionnement (Landes, Aquitaine ou national) et des tâches à automatiser.</p>
-          </div>
-          <div class="step-item reveal-scroll" style="--delay:0.15s">
-            <span class="step-num">02</span>
-            <h3>Direction Artistique</h3>
-            <p>Création d’une maquette interactive sur mesure alignée avec votre identité visuelle.</p>
-          </div>
-          <div class="step-item reveal-scroll" style="--delay:0.25s">
-            <span class="step-num">03</span>
-            <h3>Code &amp; Automatisations</h3>
-            <p>Développement responsive, branchement des formulaires, notifications e-mail et outils métiers.</p>
-          </div>
-          <div class="step-item reveal-scroll" style="--delay:0.35s">
-            <span class="step-num">04</span>
-            <h3>Mise en ligne &amp; SEO</h3>
-            <p>Déploiement sécurisé HTTPS sur votre domaine, indexation Google Search Console et suivi.</p>
-          </div>
-        </div>
+    <!-- SERVICES : une seule ligne -->
+    <section class="services-strip" id="services" aria-label="Expertises">
+      <div class="container services-inner reveal-scroll">
+        <p><strong>Sites sur mesure &amp; SEO</strong><span aria-hidden="true">·</span><strong>Automatisations</strong><span aria-hidden="true">·</span><strong>Hébergement &amp; évolutions</strong></p>
+        <a href="#contact" class="btn-outline">Demander un devis →</a>
       </div>
     </section>
 
@@ -492,14 +438,6 @@
             <summary>Quels sont vos tarifs ?</summary>
             <p>Chaque projet fait l’objet d’un devis gratuit et détaillé sous 24 h ouvrées selon vos objectifs précis, sans frais cachés.</p>
           </details>
-          <details>
-            <summary>Que se passe-t-il après la mise en ligne ?</summary>
-            <p>Je reste votre interlocuteur : corrections, nouvelles pages, mises à jour et vérification que les automatisations tournent toujours. Vous n’avez personne d’autre à chercher.</p>
-          </details>
-          <details>
-            <summary>Dois-je fournir les textes et les images ?</summary>
-            <p>Vous pouvez, mais ce n’est pas obligatoire. On vous guide sur ce qu’il faut montrer et on vous aide à structurer vos textes pour qu’ils donnent envie de vous contacter.</p>
-          </details>
         </div>
       </div>
     </section>
@@ -508,6 +446,18 @@
     <section class="section container" id="contact">
       <div class="cta-box reveal-scroll">
         <div class="cta-copy">
+          <svg class="stamp-seal stamp-slam" id="sealStamp" viewBox="0 0 200 200" role="img" aria-label="Cachet : fait main, Landes n°40">
+            <defs><path id="sealArc" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0"/></defs>
+            <g class="stamp-ink">
+              <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="4.5"/>
+              <circle cx="100" cy="100" r="87" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="100" cy="100" r="55" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <text font-family="Space Mono, monospace" font-weight="700" font-size="14.5" fill="currentColor"><textPath href="#sealArc" textLength="446" lengthAdjust="spacing">FAIT MAIN · LANDES · AQUITAINE · LORANO ·</textPath></text>
+              <text x="100" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="52" fill="currentColor">40</text>
+              <text x="100" y="78" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="11" letter-spacing="3" fill="currentColor">N°</text>
+              <text x="100" y="138" text-anchor="middle" font-family="Space Mono, monospace" font-weight="700" font-size="10" letter-spacing="2" fill="currentColor">★ ★ ★</text>
+            </g>
+          </svg>
           <span class="mono-tag">// DÉMARRER UN PROJET</span>
           <h2>Prêt à donner une nouvelle dimension à votre présence en ligne ?</h2>
           <p>Décrivez votre besoin ci-contre. Nous étudions votre projet et vous répondons avec une proposition claire sous 24 h ouvrées.</p>
@@ -539,6 +489,7 @@
           </div>
           <button type="submit" class="btn-vermilion btn-full">ENVOYER MA DEMANDE →</button>
           <p class="form-status" id="formStatus" role="status"></p>
+          <div class="stamp-recu" id="stampRecu" aria-hidden="true"><span>Reçu</span><small>sous 24 h</small></div>
         </form>
       </div>
     </section>
@@ -551,7 +502,7 @@
     </div>
     <div class="footer-right">
       <a href="#projets">Portfolio</a>
-      <a href="#services">Expertises</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       <a href="mentions-legales.html">Mentions légales</a>
       <button type="button" class="footer-cookie-btn" id="openCookieModal">Gestion des cookies</button>
