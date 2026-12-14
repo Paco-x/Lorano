@@ -215,20 +215,18 @@
       </div>
     </section>
 
-    <!-- SECTION 2 : ANNEAU 3D DE PROJETS (Tourne avec le scroll + Cliquable) -->
-    <section class="section ring-section" id="projets">
-      <div class="container">
-        <div class="section-head reveal-scroll">
-          <span class="mono-tag">// PORTFOLIO &amp; DÉMOS STUDIO</span>
-          <h2>Des démos pour voir ce que Lorano peut faire pour vous</h2>
-          <p>Trois concepts conçus et codés par Lorano. Glissez l’anneau, cliquez sur un projet pour voir son architecture, ou réservez la prochaine place.</p>
-        </div>
-      </div>
-
+    <!-- SECTION 2 : ANNEAU ORBITAL DE PROJETS (tourne avec le scroll, cliquable) -->
+    <section class="section ring-section" id="projets" aria-label="Portfolio et démos">
       <div class="ring-viewport" id="ringViewport">
-        <div class="ring-stage">
+        <div class="ring-stage" id="ringStage">
+          <div class="ring-center">
+            <span class="mono-tag">// PORTFOLIO &amp; DÉMOS STUDIO</span>
+            <h2>Des démos pour voir ce que Lorano peut faire pour vous</h2>
+            <p>Des concepts conçus et codés par Lorano. Faites défiler pour les voir tourner, cliquez sur un projet pour le découvrir.</p>
+          </div>
+
           <div class="ring-spinner" id="ringSpinner">
-<!-- Carte 1 : La Villa Clémenceau -->
+            <!-- Carte 1 : La Villa Clémenceau -->
             <article
               class="ring-card"
               data-index="0"
@@ -239,13 +237,11 @@
               data-desc="Direction artistique éditoriale pour un spa installé dans un hôtel particulier au cœur de Bordeaux. Navigation par besoins (sommeil, récupération, drainage), carte des soins, coffrets cadeaux et parcours de réservation épuré."
               data-features="Design éditorial &amp; luxe sur mesure, Parcours soins par objectifs &amp; réservation, Coffrets cadeaux &amp; SEO local Bordeaux"
               data-accent="#9CAF74"
+              data-img="assets/demos/spa-full.webp"
             >
               <div class="rc-visual rc-spa">
+                <img class="rc-img" src="assets/demos/spa.webp" alt="Capture d’écran du site de la Villa Clémenceau" width="640" height="384" loading="lazy" decoding="async">
                 <span class="rc-pill">Démo · Bien-être</span>
-                <div class="rc-mock">
-                  <small>SPA BORDEAUX</small>
-                  <strong>La Villa Clémenceau</strong>
-                </div>
               </div>
               <div class="rc-foot">
                 <div>
@@ -255,8 +251,33 @@
                 <span class="rc-open">Voir ↗</span>
               </div>
             </article>
-            
-            <!-- Carte 2 : IdeeRenov -->
+
+            <!-- Carte 2 : Tablée -->
+            <article
+              class="ring-card"
+              data-index="1"
+              data-title="Tablée"
+              data-tag="DÉMO STUDIO · APPLICATION &amp; PARTAGE"
+              data-location="France · Site multi-pages"
+              data-desc="Site multi-pages pour une application de partage d'addition : chaque part est calculée plat par plat, sans calcul pour les convives. Page d'accueil, fonctionnement, offre pour les groupes et aide."
+              data-features="Site multi-pages complet, Présentation claire du produit, Parcours pensé pour la conversion"
+              data-accent="#E94B7E"
+              data-img="assets/demos/tablee-full.webp"
+            >
+              <div class="rc-visual rc-tab">
+                <img class="rc-img" src="assets/demos/tablee.webp" alt="Capture d’écran du site Tablée" width="640" height="384" loading="lazy" decoding="async">
+                <span class="rc-pill">Démo · Application</span>
+              </div>
+              <div class="rc-foot">
+                <div>
+                  <h3>Tablée</h3>
+                  <span>Site multi-pages &amp; produit</span>
+                </div>
+                <span class="rc-open">Voir ↗</span>
+              </div>
+            </article>
+
+            <!-- Carte 3 : IdeeRenov -->
             <article
               class="ring-card"
               data-index="1"
@@ -283,7 +304,7 @@
               </div>
             </article>
 
-            <!-- Carte 3 : Lorano TCG -->
+            <!-- Carte 4 : Lorano TCG -->
             <article
               class="ring-card"
               data-index="2"
@@ -309,29 +330,12 @@
                 <span class="rc-open">Voir ↗</span>
               </div>
             </article>
-
-            <!-- Places libres : mènent au formulaire. Remplacez-les par vos vrais clients au fur et à mesure. -->
-            <article class="ring-card ring-slot" data-slot="1">
-              <div class="rc-visual rc-slot">
-                <span class="rc-pill">Prochaine démo</span>
-                <div class="rc-mock"><small>VOTRE SECTEUR</small><strong>Votre site ici</strong></div>
-              </div>
-              <div class="rc-foot"><div><h3>Et si c’était vous ?</h3><span>Réservez un échange gratuit</span></div><span class="rc-open">Parler ↗</span></div>
-            </article>
-
-            <article class="ring-card ring-slot" data-slot="1">
-              <div class="rc-visual rc-slot">
-                <span class="rc-pill">Prochaine démo</span>
-                <div class="rc-mock"><small>VOS TÂCHES RÉPÉTITIVES</small><strong>Zéro saisie manuelle</strong></div>
-              </div>
-              <div class="rc-foot"><div><h3>Gagnez du temps</h3><span>On automatise vos demandes</span></div><span class="rc-open">Parler ↗</span></div>
-            </article>
           </div>
         </div>
 
         <div class="ring-controls">
           <button type="button" class="ring-btn" id="ringPrev" aria-label="Projet précédent">←</button>
-          <span class="ring-hint">SCROLLEZ OU CLIQUEZ SUR UN PROJET</span>
+          <span class="ring-hint">SCROLLEZ, GLISSEZ OU CLIQUEZ SUR UN PROJET</span>
           <button type="button" class="ring-btn" id="ringNext" aria-label="Projet suivant">→</button>
         </div>
       </div>
