@@ -143,15 +143,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const RULES = [
     { k: ['prix', 'tarif', 'cout', 'budget', 'combien coute', 'cher', 'euro'], a: 'Chaque projet fait l’objet d’un devis gratuit et détaillé sous 24 h ouvrées, selon le nombre de pages et vos objectifs, sans frais cachés. Le plus simple : remplir le formulaire plus bas.' },
-    { k: ['delai', 'combien de temps', 'duree', 'semaine', 'long'], a: 'Comptez entre 2 et 5 semaines selon le nombre de pages. Le planning précis est fixé dès le devis.' },
-    { k: ['boutique', 'e-commerce', 'ecommerce', 'vendre en ligne', 'panier', 'paiement'], a: 'Non, Lorano se consacre aux sites vitrines : présenter votre activité, rassurer vos futurs clients et générer des demandes de contact ou de devis.' },
+    { k: ['delai', 'combien de temps', 'duree', 'semaine', 'long'], a: 'Comptez entre 2 et 5 semaines selon le nombre de pages et d’automatisations. Le planning précis est fixé dès le devis.' },
+    { k: ['automatis', 'zero saisie', 'relance', 'crm', 'e-mail auto', 'email auto'], a: 'On relie votre site à vos e-mails et à votre outil de suivi : quand un client remplit le formulaire, sa demande est enregistrée, il reçoit une confirmation et vous êtes prévenu, sans rien saisir à la main.' },
+    { k: ['boutique', 'e-commerce', 'ecommerce', 'vendre en ligne', 'panier', 'paiement'], a: 'Non, Lorano se consacre aux sites vitrines (avec SEO et automatisations) : présenter votre activité, rassurer vos futurs clients et générer des demandes de contact ou de devis.' },
     { k: ['seo', 'google', 'referencement', 'visibilite'], a: 'Oui : structure optimisée, chargement rapide, compatibilité mobile et mise en place pour que Google indexe bien votre site, avec un accent sur le référencement local.' },
     { k: ['ou ', 'landes', 'aquitaine', 'zone', 'distance', 'bordeaux', 'local'], a: 'Lorano est basé dans les Landes, en Aquitaine. On accompagne des entreprises locales et des clients partout en France, à distance.' },
     { k: ['apres', 'maintenance', 'suivi', 'hebergement', 'mise a jour'], a: 'Après la mise en ligne, on reste votre interlocuteur : hébergement, sécurité, corrections, nouvelles pages et mises à jour.' },
     { k: ['exemple', 'projet', 'demo', 'portfolio', 'reference', 'realis'], a: 'Dans la section portfolio, des démos de sites conçues par Lorano. Ce sont des concepts, pas des clients.' },
     { k: ['contact', 'rendez', 'appel', 'joindre', 'mail', 'devis', 'parler'], a: 'Le plus simple : remplir le formulaire plus bas ou écrire à contact@lorano.fr. Réponse sous 24 h ouvrées.' },
-    { k: ['bonjour', 'salut', 'hello', 'coucou'], a: 'Bonjour ! Je suis l’assistant de Lorano. Posez-moi vos questions sur la création de votre site vitrine.' },
-    { k: ['faites', 'faire', 'service', 'site', 'vitrine', 'refonte', 'creer'], a: 'Lorano crée des sites vitrines sur mesure, codés à la main : rapides, parfaits sur mobile et bien référencés sur Google. Hébergement et suivi possibles après la mise en ligne.' }
+    { k: ['bonjour', 'salut', 'hello', 'coucou'], a: 'Bonjour ! Je suis l’assistant de Lorano. Posez-moi vos questions sur votre site vitrine, le SEO et les automatisations.' },
+    { k: ['faites', 'faire', 'service', 'site', 'vitrine', 'refonte', 'creer'], a: 'Lorano crée des sites vitrines sur mesure, codés à la main : rapides, parfaits sur mobile, bien référencés sur Google, avec des automatisations (devis, e-mails, relances). Hébergement et suivi possibles après la mise en ligne.' }
   ];
   const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const localAnswer = (q) => {
