@@ -47,6 +47,67 @@ document.addEventListener('DOMContentLoaded', () => {
   handleNavbar();
   window.addEventListener('scroll', handleNavbar, { passive: true });
 
+  // 1b. Barre de progression + bouton « Devis gratuit » flottant (mobile)
+  const progressEl = document.getElementById('scrollProgress');
+  const stickyCta = document.getElementById('stickyCta');
+  const heroEl = document.getElementById('hero');
+  const contactEl = document.getElementById('contact');
+  let contactInView = false;
+  let progTicking = false;
+  const updateProgress = () => {
+    progTicking = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (progressEl) progressEl.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    if (stickyCta) {
+      const past = window.scrollY > (heroEl ? heroEl.offsetHeight * 0.6 : 400);
+      stickyCta.classList.toggle('show', past && !contactInView);
+    }
+  };
+  window.addEventListener('scroll', () => {
+    if (!progTicking) { progTicking = true; requestAnimationFrame(updateProgress); }
+  }, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  if (contactEl && 'IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      contactInView = entries[0].isIntersecting;
+      updateProgress();
+    }, { threshold: 0.15 }).observe(contactEl);
+  }
+  updateProgress();
+
+  // 1c. Titre du hero : les mots montent un à un
+  const heroTitle = document.querySelector('.hero-title');
+  if (heroTitle && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const label = heroTitle.textContent.trim().replace(/\s+/g, ' ');
+    heroTitle.setAttribute('aria-label', label);
+    heroTitle.classList.remove('reveal-up');
+    heroTitle.classList.add('split');
+    heroTitle.innerHTML = label.split(' ').map((w, i) =>
+      '<span class="w" aria-hidden="true" style="--wi:' + i + '"><span>' + w + '</span></span>'
+    ).join(' ');
+  }
+
+  // 1d. Boutons « magnétiques » (souris uniquement)
+  if (
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    document.querySelectorAll('.magnetic').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width / 2)) * 0.22;
+        const y = (e.clientY - (r.top + r.height / 2)) * 0.32;
+        el.style.setProperty('--tx', x.toFixed(1) + 'px');
+        el.style.setProperty('--ty', y.toFixed(1) + 'px');
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.setProperty('--tx', '0px');
+        el.style.setProperty('--ty', '0px');
+      });
+    });
+  }
+
   // 2. Menu mobile / plein écran
   const burger = document.getElementById('burger');
   const drawer = document.getElementById('drawer');
@@ -81,16 +142,16 @@ document.addEventListener('DOMContentLoaded', () => {
   let chatBusy = false;
 
   const RULES = [
-    { k: ['prix', 'tarif', 'cout', 'budget', 'combien coute', 'cher', 'euro'], a: 'Chaque projet fait l’objet d’un devis gratuit et détaillé sous 24 h ouvrées, selon vos objectifs, sans frais cachés. Le plus simple : décrire votre projet dans le formulaire plus bas.' },
-    { k: ['delai', 'combien de temps', 'duree', 'semaine', 'long'], a: 'Comptez entre 2 et 5 semaines selon le nombre de pages et d’automatisations. Le planning précis est fixé dès le devis.' },
-    { k: ['automatis', 'zero saisie', 'relance', 'formulaire', 'crm'], a: 'On relie votre site à vos e-mails et à votre outil de suivi : quand un client remplit un formulaire, sa demande est enregistrée, il reçoit une confirmation et vous êtes prévenu, sans rien saisir à la main.' },
-    { k: ['seo', 'google', 'referencement', 'visibilite'], a: 'Oui : structure optimisée, chargement rapide, compatibilité mobile et mise en place pour que Google indexe bien votre site.' },
+    { k: ['prix', 'tarif', 'cout', 'budget', 'combien coute', 'cher', 'euro'], a: 'Chaque projet fait l’objet d’un devis gratuit et détaillé sous 24 h ouvrées, selon le nombre de pages et vos objectifs, sans frais cachés. Le plus simple : remplir le formulaire plus bas.' },
+    { k: ['delai', 'combien de temps', 'duree', 'semaine', 'long'], a: 'Comptez entre 2 et 5 semaines selon le nombre de pages. Le planning précis est fixé dès le devis.' },
+    { k: ['boutique', 'e-commerce', 'ecommerce', 'vendre en ligne', 'panier', 'paiement'], a: 'Non, Lorano se consacre aux sites vitrines : présenter votre activité, rassurer vos futurs clients et générer des demandes de contact ou de devis.' },
+    { k: ['seo', 'google', 'referencement', 'visibilite'], a: 'Oui : structure optimisée, chargement rapide, compatibilité mobile et mise en place pour que Google indexe bien votre site, avec un accent sur le référencement local.' },
     { k: ['ou ', 'landes', 'aquitaine', 'zone', 'distance', 'bordeaux', 'local'], a: 'Lorano est basé dans les Landes, en Aquitaine. On accompagne des entreprises locales et des clients partout en France, à distance.' },
-    { k: ['apres', 'maintenance', 'suivi', 'hebergement', 'mise a jour'], a: 'Après la mise en ligne, on reste votre interlocuteur : corrections, nouvelles pages, mises à jour et vérification que les automatisations tournent toujours.' },
-    { k: ['exemple', 'projet', 'demo', 'portfolio', 'reference', 'realis'], a: 'Dans la section portfolio, trois démos conçues par Lorano : un site de spa, un site de devis automatisé pour la rénovation et une boutique de cartes à collectionner. Ce sont des concepts, pas des clients.' },
+    { k: ['apres', 'maintenance', 'suivi', 'hebergement', 'mise a jour'], a: 'Après la mise en ligne, on reste votre interlocuteur : hébergement, sécurité, corrections, nouvelles pages et mises à jour.' },
+    { k: ['exemple', 'projet', 'demo', 'portfolio', 'reference', 'realis'], a: 'Dans la section portfolio, des démos de sites conçues par Lorano. Ce sont des concepts, pas des clients.' },
     { k: ['contact', 'rendez', 'appel', 'joindre', 'mail', 'devis', 'parler'], a: 'Le plus simple : remplir le formulaire plus bas ou écrire à contact@lorano.fr. Réponse sous 24 h ouvrées.' },
-    { k: ['bonjour', 'salut', 'hello', 'coucou'], a: 'Bonjour ! Je suis l’assistant de Lorano. Posez-moi vos questions sur les sites web et les automatisations.' },
-    { k: ['faites', 'faire', 'service', 'site', 'vitrine', 'e-commerce', 'refonte', 'creer'], a: 'Lorano crée des sites web sur mesure, codés à la main (rapides, sans thème lourd), et met en place des automatisations : devis, réservations, relances. Un suivi est possible après la mise en ligne.' }
+    { k: ['bonjour', 'salut', 'hello', 'coucou'], a: 'Bonjour ! Je suis l’assistant de Lorano. Posez-moi vos questions sur la création de votre site vitrine.' },
+    { k: ['faites', 'faire', 'service', 'site', 'vitrine', 'refonte', 'creer'], a: 'Lorano crée des sites vitrines sur mesure, codés à la main : rapides, parfaits sur mobile et bien référencés sur Google. Hébergement et suivi possibles après la mise en ligne.' }
   ];
   const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const localAnswer = (q) => {
@@ -168,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 4. Révélation au scroll
-  const revealElements = document.querySelectorAll('.reveal-scroll, .stamp-slam');
+  const revealElements = document.querySelectorAll('.reveal-scroll, .wax-drop, .mega');
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -546,19 +607,19 @@ document.addEventListener('DOMContentLoaded', () => {
         statusEl.style.color = '#B8D358';
         statusEl.textContent = `Merci ${nom} ! Votre demande est enregistrée (un e-mail de confirmation vient de vous être envoyé).`;
         form.reset();
-        const recu = document.getElementById('stampRecu');
+        const recu = document.getElementById('waxRecu');
         if (recu) {
-          recu.classList.remove('is-stamped');
-          void recu.offsetWidth;
-          recu.classList.add('is-stamped');
-          setTimeout(() => recu.classList.remove('is-stamped'), 6000);
+          recu.classList.remove('is-pressed');
+          void recu.getBoundingClientRect();
+          recu.classList.add('is-pressed');
+          setTimeout(() => recu.classList.remove('is-pressed'), 7000);
         }
       } catch (error) {
         statusEl.style.color = '#FF5722';
         statusEl.textContent = 'Une erreur est survenue. Écrivez-nous directement à contact@lorano.fr.';
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'ENVOYER MA DEMANDE →';
+        submitBtn.textContent = 'RECEVOIR MON DEVIS GRATUIT →';
       }
     });
   }
