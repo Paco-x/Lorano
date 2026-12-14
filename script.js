@@ -185,6 +185,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. Anneau 3D de projets (tourne avec le scroll + drag + clic modale)
   const ringViewport = document.getElementById('ringViewport');
   const ringSpinner = document.getElementById('ringSpinner');
+  // Chaque projet apparaît deux fois sur l'orbite (les copies sont décoratives). Mettre false pour désactiver.
+  const RING_DUPLICATES = true;
+  if (RING_DUPLICATES && ringSpinner && window.innerWidth >= 700) { // pas de copies sur petit écran
+    Array.from(ringSpinner.querySelectorAll('.ring-card')).forEach((card) => {
+      const copy = card.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.dataset.clone = '1';
+      ringSpinner.appendChild(copy);
+    });
+  }
   const ringCards = document.querySelectorAll('.ring-card');
   const ringPrev = document.getElementById('ringPrev');
   const ringNext = document.getElementById('ringNext');
@@ -205,21 +215,22 @@ document.addEventListener('DOMContentLoaded', () => {
     ringCards.forEach((card, idx) => {
       const th = ((idx * step + currentAngle) * Math.PI) / 180;
       const c = Math.cos(th);
-      const d = (1 + c) / 2; // 1 = devant, 0 = tout au fond
+      const d = (1 + c) / 2; // 1 = devant, 0 = au fond
       const x = Math.sin(th) * ringRx;
       const y = c * ringRy;
-      const sc = 0.5 + 0.5 * d;
+      const sc = 0.52 + 0.48 * d;
       card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
-      card.style.opacity = (0.08 + 0.92 * Math.pow(d, 1.8)).toFixed(3);
-      card.style.filter = `blur(${((1 - d) * 3).toFixed(1)}px)`;
+      card.style.opacity = (0.12 + 0.88 * Math.pow(d, 1.5)).toFixed(3);
+      card.style.filter = `blur(${((1 - d) * 2.5).toFixed(1)}px)`;
       card.style.zIndex = String(Math.round(d * 100));
-      card.style.pointerEvents = d > 0.62 ? 'auto' : 'none';
+      card.style.pointerEvents = d > 0.3 ? 'auto' : 'none';
     });
   };
 
   const layoutRing = () => {
-    ringRx = Math.min(window.innerWidth * 0.34, 520);
-    ringRy = window.innerWidth < 600 ? 40 : 70;
+    const narrow = window.innerWidth < 700;
+    ringRx = narrow ? window.innerWidth * 0.3 : Math.min(window.innerWidth * 0.4, 620);
+    ringRy = narrow ? 80 : Math.min(window.innerWidth * 0.17, 250);
     renderRing();
   };
 
@@ -266,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let ringRunning = false;
     function animateRing() {
       if (!ringRunning) return;
-      const scrollAngle = reduceMotion ? 0 : -window.scrollY * 0.14;
+      const scrollAngle = reduceMotion || !ringViewport ? 0 : ringViewport.getBoundingClientRect().top * 0.14;
       const targetAngle = scrollAngle + manualOffset;
       currentAngle += (targetAngle - currentAngle) * 0.08;
       renderRing();
@@ -304,8 +315,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   ringCards.forEach((card) => {
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('role', 'button');
+    if (!card.dataset.clone) {
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+    }
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
     });
@@ -328,7 +341,10 @@ document.addEventListener('DOMContentLoaded', () => {
       pmTag.textContent = tag;
       pmLoc.textContent = loc;
       pmDesc.textContent = desc;
-      pmBanner.style.background = `linear-gradient(135deg, #16110F 0%, ${accent} 140%)`;
+      const shot = card.dataset.img;
+      pmBanner.style.background = shot
+        ? `linear-gradient(180deg, rgba(11,9,8,0.1) 30%, rgba(11,9,8,0.88) 100%), url("${shot}") center top / cover no-repeat`
+        : `linear-gradient(135deg, #16110F 0%, ${accent} 140%)`;
 
       pmFeatures.innerHTML = '';
       features.forEach((feat) => {
