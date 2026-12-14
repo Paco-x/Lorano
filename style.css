@@ -1350,3 +1350,39 @@ body.has-page-glow .page-glow {
     display: none;
   }
 }
+
+
+/* ===== Anneau orbital façon « Explore » : le titre au centre, les démos tournent autour ===== */
+.ring-section { padding-block: clamp(3rem, 6vw, 5rem) 1.5rem; }
+#ringViewport { padding-block: 0 1rem; }
+#ringViewport .ring-stage { position: relative; display: block; height: clamp(580px, 62vw, 800px); perspective: none; overflow: hidden; }
+#ringViewport .ring-spinner { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: none; transform-style: flat; }
+.ring-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 300; width: min(440px, 44vw); display: grid; gap: .9rem; justify-items: center; text-align: center; pointer-events: none; }
+.ring-center h2 { font-size: clamp(1.5rem, 2.6vw, 2.4rem); line-height: 1.12; letter-spacing: -.03em; }
+.ring-center p { color: var(--muted); font-size: .95rem; max-width: 30rem; }
+
+#ringViewport .ring-card { --cw: 250px; --ch: 216px; inset: auto; left: calc(var(--cw) / -2); top: calc(var(--ch) / -2); width: var(--cw); height: var(--ch); padding: .55rem; border-radius: 16px; justify-content: flex-start; gap: .45rem; will-change: transform, opacity, filter; }
+#ringViewport .rc-visual { height: 150px; padding: .7rem; border-radius: 11px; }
+.rc-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.rc-visual .rc-pill { position: relative; z-index: 1; }
+.rc-tab { background: #1B2150; }
+#ringViewport .rc-mock { padding: .6rem .8rem; }
+#ringViewport .rc-mock strong { font-size: .95rem; }
+#ringViewport .rc-foot { padding: .2rem .2rem 0; }
+#ringViewport .rc-foot h3 { font-size: 1rem; }
+
+@media (max-width: 700px) {
+  #ringViewport .ring-stage { height: 560px; }
+  .ring-center { top: 3%; transform: translateX(-50%); width: min(92%, 420px); }
+  .ring-center p { display: none; }
+  .ring-center h2 { font-size: 1.45rem; }
+  #ringViewport .ring-spinner { top: 66%; }
+  #ringViewport .ring-card { --cw: 168px; --ch: 160px; padding: .4rem; }
+  #ringViewport .rc-pill { font-size: .55rem; padding: .2rem .5rem; }
+  #ringViewport .rc-open { display: none; }
+  #ringViewport .rc-visual { height: 108px; padding: .5rem; }
+  #ringViewport .rc-mock { display: none; }
+  #ringViewport .rc-foot span:not(.rc-open) { display: none; }
+  #ringViewport .rc-foot h3 { font-size: .85rem; }
+}
+.pm-banner { height: 190px; }
