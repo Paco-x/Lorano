@@ -76,18 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   updateProgress();
 
-  // 1c. Titre du hero : les mots montent un à un
-  const heroTitle = document.querySelector('.hero-title');
-  if (heroTitle && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const label = heroTitle.textContent.trim().replace(/\s+/g, ' ');
-    heroTitle.setAttribute('aria-label', label);
-    heroTitle.classList.remove('reveal-up');
-    heroTitle.classList.add('split');
-    heroTitle.innerHTML = label.split(' ').map((w, i) =>
-      '<span class="w" aria-hidden="true" style="--wi:' + i + '"><span>' + w + '</span></span>'
-    ).join(' ');
-  }
-
   // 1d. Boutons « magnétiques » (souris uniquement)
   if (
     window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
@@ -230,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 4. Révélation au scroll
-  const revealElements = document.querySelectorAll('.reveal-scroll, .wax-drop, .mega');
+  const revealElements = document.querySelectorAll('.reveal-scroll, .mega');
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -243,39 +231,6 @@ document.addEventListener('DOMContentLoaded', () => {
     { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
   );
   revealElements.forEach((el) => observer.observe(el));
-
-  // 4b. Planche d'objets : les dessins se tracent avec le scroll (transition hero → projets)
-  const platesRow = document.getElementById('platesRow');
-  if (platesRow) {
-    const plates = [...platesRow.querySelectorAll('.plate')];
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let visible = false;
-    let ticking = false;
-    const clamp01 = (v) => Math.max(0, Math.min(1, v));
-    const update = () => {
-      ticking = false;
-      const vh = window.innerHeight;
-      const top = platesRow.getBoundingClientRect().top;
-      // 0 quand la planche entre par le bas, 1 quand elle atteint ~45 % de l'écran
-      const base = clamp01((vh * 0.95 - top) / (vh * 0.5));
-      plates.forEach((p, i) => {
-        const d = clamp01(base * 1.6 - i * 0.15);
-        p.style.setProperty('--draw', d.toFixed(3));
-      });
-    };
-    const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    if (reduce) {
-      plates.forEach((p) => p.style.setProperty('--draw', '1'));
-    } else {
-      new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        if (visible) request();
-      }, { rootMargin: '10% 0px' }).observe(platesRow);
-      window.addEventListener('scroll', () => { if (visible) request(); }, { passive: true });
-      window.addEventListener('resize', request);
-      update();
-    }
-  }
 
   // 5. Anneau 3D de projets (tourne avec le scroll + drag + clic modale)
   const ringViewport = document.getElementById('ringViewport');
@@ -412,7 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ringCards.forEach((card) => {
     if (!card.dataset.clone) {
       card.setAttribute('tabindex', '0');
-      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', 'Voir le projet ' + (card.dataset.title || ''));
     }
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
@@ -441,8 +396,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ? `linear-gradient(180deg, rgba(11,9,8,0.1) 30%, rgba(11,9,8,0.88) 100%), url("${shot}") center top / cover no-repeat`
         : `linear-gradient(135deg, #16110F 0%, ${accent} 140%)`;
 
-      pmFeatures.innerHTML = '';
-      features.forEach((feat) => {
+      if (pmFeatures) pmFeatures.innerHTML = '';
+      if (pmFeatures) features.forEach((feat) => {
         const clean = feat.trim();
         if (clean) {
           const li = document.createElement('li');
@@ -608,13 +563,6 @@ document.addEventListener('DOMContentLoaded', () => {
         statusEl.style.color = '#B8D358';
         statusEl.textContent = `Merci ${nom} ! Votre demande est enregistrée (un e-mail de confirmation vient de vous être envoyé).`;
         form.reset();
-        const recu = document.getElementById('waxRecu');
-        if (recu) {
-          recu.classList.remove('is-pressed');
-          void recu.getBoundingClientRect();
-          recu.classList.add('is-pressed');
-          setTimeout(() => recu.classList.remove('is-pressed'), 7000);
-        }
       } catch (error) {
         statusEl.style.color = '#FF5722';
         statusEl.textContent = 'Une erreur est survenue. Écrivez-nous directement à contact@lorano.fr.';

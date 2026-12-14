@@ -8,7 +8,7 @@
 
   <!-- SEO Principal & Local (Landes / Aquitaine) -->
   <title>Création de site vitrine dans les Landes &amp; en Aquitaine — Lorano</title>
-  <meta name="description" content="Lorano crée des sites vitrines sur mesure pour artisans, indépendants et PME dans les Landes et en Aquitaine : design unique, SEO, parfait sur mobile et automatisations (devis, e-mails, relances). Devis gratuit sous 24 h.">
+  <meta name="description" content="Création de sites vitrines sur mesure dans les Landes et en Aquitaine : design unique, SEO, mobile et automatisations. Devis gratuit sous 24 h.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="geo.region" content="FR-NAQ">
   <meta name="geo.placename" content="Landes, Aquitaine">
@@ -20,17 +20,24 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://lorano.fr/">
   <meta property="og:title" content="Lorano — Création de sites vitrines (Landes &amp; Aquitaine)">
+  <meta property="og:image" content="https://lorano.fr/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lorano — sites vitrines sur mesure, SEO et automatisations dans les Landes et en Aquitaine">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lorano — Création de sites vitrines (Landes &amp; Aquitaine)">
+  <meta name="twitter:image" content="https://lorano.fr/assets/og-image.png">
   <meta property="og:description" content="Sites vitrines sur mesure : design unique, SEO, parfaits sur mobile, avec automatisations. Devis gratuit, réponse sous 24 h ouvrées.">
 
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0908'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Plus Jakarta Sans,sans-serif' font-weight='800' text-anchor='middle' fill='%23FF3D00'%3El%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
   <!-- Polices -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/plus-jakarta-sans-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <noscript><style>.reveal-scroll{opacity:1;transform:none}.wax-drop,.mega span{opacity:1;transform:none}</style></noscript>
+  <noscript><style>.reveal-scroll{opacity:1;transform:none}.mega span{opacity:1;transform:none}</style></noscript>
 
   <!-- Données structurées Google (Schema.org) -->
   <script type="application/ld+json">
@@ -51,6 +58,8 @@
         "name": "Lorano",
         "url": "https://lorano.fr/",
         "email": "contact@lorano.fr",
+        "logo": "https://lorano.fr/assets/icon-512.png",
+        "image": "https://lorano.fr/assets/og-image.png",
         "description": "Agence web dans les Landes et en Aquitaine spécialisée dans la création de sites vitrines sur mesure, rapides, adaptés au mobile, optimisés pour le référencement local et dotés d'automatisations (devis, e-mails, relances).",
         "priceRange": "€€",
         "address": {
@@ -108,64 +117,6 @@
   </script>
 </head>
 <body>
-  <!-- Définitions SVG : cachet de cire -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <radialGradient id="waxBody" cx="36%" cy="30%" r="85%">
-        <stop offset="0" stop-color="#ff6b3f"/>
-        <stop offset=".4" stop-color="#e8360f"/>
-        <stop offset=".78" stop-color="#bb2204"/>
-        <stop offset="1" stop-color="#8a1601"/>
-      </radialGradient>
-      <radialGradient id="waxInner" cx="64%" cy="70%" r="80%">
-        <stop offset="0" stop-color="#ff6a3c"/>
-        <stop offset=".6" stop-color="#e03210"/>
-        <stop offset="1" stop-color="#a81d03"/>
-      </radialGradient>
-      <filter id="waxEdge" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="12" result="t"/>
-        <feDisplacementMap in="SourceGraphic" in2="t" scale="20" xChannelSelector="R" yChannelSelector="G" result="d"/>
-        <feGaussianBlur in="d" stdDeviation="1.1" result="s"/>
-        <feGaussianBlur in="d" stdDeviation="4" result="h"/>
-        <feSpecularLighting in="h" surfaceScale="7" specularConstant="1.15" specularExponent="26" lighting-color="#ffe2d0" result="spec">
-          <feDistantLight azimuth="232" elevation="48"/>
-        </feSpecularLighting>
-        <feComposite in="spec" in2="s" operator="in" result="specIn"/>
-        <feComposite in="s" in2="specIn" operator="arithmetic" k1="0" k2="1" k3=".9" k4="0"/>
-      </filter>
-      <filter id="waxEmboss" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/>
-        <feSpecularLighting in="b" surfaceScale="4" specularConstant=".9" specularExponent="18" lighting-color="#ffd9c4" result="sp">
-          <feDistantLight azimuth="232" elevation="44"/>
-        </feSpecularLighting>
-        <feComposite in="sp" in2="SourceAlpha" operator="in" result="spi"/>
-        <feComposite in="SourceGraphic" in2="spi" operator="arithmetic" k1="0" k2="1" k3=".8" k4="0"/>
-      </filter>
-      <symbol id="waxSeal" viewBox="0 0 200 200">
-        <g filter="url(#waxEdge)">
-          <circle cx="100" cy="100" r="80" fill="url(#waxBody)"/>
-          <circle cx="168" cy="132" r="13" fill="url(#waxBody)"/>
-          <circle cx="30" cy="70" r="11" fill="url(#waxBody)"/>
-          <circle cx="120" cy="22" r="10" fill="url(#waxBody)"/>
-        </g>
-        <g>
-          <circle cx="100" cy="100" r="60" fill="url(#waxInner)"/>
-          <circle cx="100" cy="100" r="60" fill="none" stroke="#8a1601" stroke-opacity=".55" stroke-width="3" transform="translate(-1.2 -1.2)" clip-path="none"/>
-          <circle cx="100" cy="100" r="60" fill="none" stroke="#ff9a75" stroke-opacity=".55" stroke-width="2" transform="translate(1.4 1.6)"/>
-          <circle cx="100" cy="100" r="52" fill="none" stroke="#ff8a60" stroke-opacity=".45" stroke-width="1.2"/>
-        </g>
-        <g filter="url(#waxEmboss)" fill="#d63410">
-        <path d="M78 55H100V118H127V141H78Z"/>
-        <circle cx="123" cy="64" r="6.5" fill="none" stroke="#d63410" stroke-width="3"/>
-      </g>
-      <g fill="none" stroke="#7a1201" stroke-opacity=".5" stroke-width="1.2" transform="translate(1.2 1.4)">
-        <path d="M78 55H100V118H127V141H78Z"/>
-        <circle cx="123" cy="64" r="6.5"/>
-      </g>
-    </symbol>
-    </defs>
-  </svg>
-
   <a class="skip-link" href="#contact">Aller au formulaire de contact</a>
 
   <!-- Navigation Studio flottante (Inspiration Elias) -->
@@ -215,25 +166,15 @@
       <div class="hero-center">
 
         <h1 class="hero-title reveal-up" style="--d:0.1s">
-          VOTRE SITE VITRINE ENFIN À LA HAUTEUR DE VOTRE ENTREPRISE.
+          VOTRE SITE ENFIN À LA HAUTEUR DE VOTRE ENTREPRISE.
         </h1>
 
-        <p class="hero-sub reveal-up" style="--d:0.2s">
-          Lorano crée le site vitrine de votre entreprise dans les Landes &amp; en Aquitaine : un design unique, visible sur Google, parfait sur mobile, avec des automatisations pour traiter vos demandes à votre place. Vos futurs clients vous contactent, vous n’avez rien à saisir.
-        </p>
-
-        <div class="hero-cta reveal-up" style="--d:0.3s">
-          <a href="#contact" class="btn-vermilion btn-lg magnetic"><span>DEMANDER MON DEVIS GRATUIT</span><span class="btn-arrow">→</span></a>
-          <a class="hero-link" href="#projets">Voir les démos ↓</a>
-        </div>
-        <p class="hero-assure reveal-up" style="--d:0.36s"><span>Devis gratuit</span><span>Réponse sous 24 h ouvrées</span><span>Sans engagement</span></p>
-
-        <!-- Barre interactive du Hero (assistant) -->
-        <form class="hero-prompt reveal-up" id="heroPromptForm" style="--d:0.42s">
+        <!-- Barre interactive du Hero (renvoie vers le formulaire pré-rempli) -->
+        <form class="hero-prompt reveal-up" id="heroPromptForm" style="--d:0.22s">
           <input
             type="text"
             id="heroPromptInput"
-            placeholder="Une question ? Posez-la ici…"
+            placeholder="Posez votre question à l’assistant Lorano…"
             autocomplete="off"
             maxlength="300"
             aria-label="Posez votre question à l’assistant Lorano"
@@ -241,7 +182,7 @@
           <button type="submit" class="prompt-submit" aria-label="Envoyer la question">↑</button>
         </form>
 
-        <div class="prompt-chips reveal-up" style="--d:0.48s" id="chatChips">
+        <div class="prompt-chips reveal-up" style="--d:0.28s" id="chatChips">
           <button type="button" class="chip">Que faites-vous ?</button>
           <button type="button" class="chip">Quels délais ?</button>
           <button type="button" class="chip">Combien ça coûte ?</button>
@@ -251,19 +192,24 @@
           <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
           <p class="chat-note">Assistant IA : il peut se tromper. <a href="#contact">Parler à une vraie personne →</a></p>
         </div>
+
+        <p class="hero-sub reveal-up" style="--d:0.32s">
+          Lorano — Agence web dans les Landes &amp; en Aquitaine : création de sites sur mesure, design éditorial et automatisations. Devis gratuit · Réponse sous 24 h ouvrées.
+        </p>
+        <a class="hero-link reveal-up" style="--d:0.42s" href="#projets">Voir les démos ↓</a>
       </div>
 
       <!-- Bandeau bas lumineux (équivalent de la frise de marques du bas) -->
       <div class="hero-horizon">
         <div class="horizon-track">
           <div class="horizon-item">
-            <strong>SITES VITRINES</strong>
-            <span>Design unique, codé à la main</span>
+            <strong>SITES SUR MESURE</strong>
+            <span>HTML · CSS · JS &amp; Performance</span>
           </div>
           <span class="horizon-sep">•</span>
           <div class="horizon-item">
             <strong>AUTOMATISATIONS</strong>
-            <span>Devis, e-mails &amp; relances auto</span>
+            <span>Devis, CRM &amp; Relances auto</span>
           </div>
           <span class="horizon-sep">•</span>
           <div class="horizon-item">
@@ -272,69 +218,14 @@
           </div>
           <span class="horizon-sep">•</span>
           <div class="horizon-item">
-            <strong>SEO &amp; MOBILE</strong>
-            <span>Visible sur Google, parfait sur mobile</span>
+            <strong>SEO &amp; VISIBILITÉ</strong>
+            <span>Structure optimisée pour Google</span>
           </div>
           <span class="horizon-sep">•</span>
           <div class="horizon-item">
             <strong>RÉPONSE SOUS 24H</strong>
             <span>Devis gratuit &amp; sans engagement</span>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PLANCHE D'OBJETS : transition hero → projets (se dessine au scroll) -->
-    <section class="plates" id="planche" aria-label="Objets des Landes et du Pays basque">
-      <div class="container">
-        <p class="plates-head mono-tag">// PLANCHE N°40 · OBJETS TROUVÉS DANS LES LANDES</p>
-        <div class="plates-row" id="platesRow">
-          <figure class="plate" style="--i:0">
-            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="ink">
-              <path pathLength="1" d="M10 78C8 48 38 30 64 31C92 32 110 54 104 78C90 92 28 94 10 78Z"/>
-              <path pathLength="1" d="M64 31L68 19"/>
-              <path pathLength="1" d="M16 82C40 94 82 94 100 80"/>
-              <path pathLength="1" d="M34 48C46 40 62 38 76 42"/>
-            </g></svg>
-            <figcaption><span>Pl. 01</span>Le béret</figcaption>
-          </figure>
-          <figure class="plate" style="--i:1">
-            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="ink">
-              <path pathLength="1" d="M58 114C58 90 62 66 60 42"/>
-              <path pathLength="1" d="M66 114C66 90 66 70 64 46"/>
-              <path pathLength="1" d="M20 44C12 30 32 20 44 25C50 10 76 10 82 24C100 20 110 36 98 46C90 53 30 53 20 44Z"/>
-              <path pathLength="1" d="M60 70L40 54M62 82L84 60"/>
-              <path pathLength="1" d="M34 34C42 30 50 32 54 36M70 30C78 28 86 30 90 36"/>
-            </g></svg>
-            <figcaption><span>Pl. 02</span>Le pin maritime</figcaption>
-          </figure>
-          <figure class="plate" style="--i:2">
-            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="ink" transform="rotate(-28 60 60)">
-              <path pathLength="1" d="M12 60C26 30 94 30 108 60C94 90 26 90 12 60Z"/>
-              <path pathLength="1" d="M26 60H94"/>
-              <path pathLength="1" d="M46 52V68M56 50V70M66 50V70M76 52V68"/>
-              <path pathLength="1" d="M18 52C26 46 28 74 18 68"/>
-            </g></svg>
-            <figcaption><span>Pl. 03</span>Le ballon de rugby</figcaption>
-          </figure>
-          <figure class="plate" style="--i:3">
-            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="ink">
-              <path pathLength="1" d="M36 44C62 34 92 52 90 84C89 100 82 110 74 116C70 94 56 66 34 52C32 49 33 46 36 44Z"/>
-              <path pathLength="1" d="M36 44C32 32 28 24 20 20"/>
-              <path pathLength="1" d="M30 40C36 33 44 35 47 42"/>
-              <path pathLength="1" d="M62 56C74 62 80 72 80 86"/>
-            </g></svg>
-            <figcaption><span>Pl. 04</span>Le piment d’Espelette</figcaption>
-          </figure>
-          <figure class="plate" style="--i:4">
-            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g class="ink" transform="rotate(32 60 60)">
-              <path pathLength="1" d="M60 2C72 22 76 50 75 84C74 100 69 111 60 116C51 111 46 100 45 84C44 50 48 22 60 2Z"/>
-              <path pathLength="1" d="M60 14V100"/>
-              <path pathLength="1" d="M60 92L52 106M60 92L68 106"/>
-              <path pathLength="1" d="M47 70H73"/>
-            </g></svg>
-            <figcaption><span>Pl. 05</span>La planche de surf</figcaption>
-          </figure>
         </div>
       </div>
     </section>
@@ -502,7 +393,6 @@
     <section class="section container" id="contact">
       <div class="cta-box reveal-scroll">
         <div class="cta-copy">
-          <svg class="wax wax-corner wax-drop" role="img" aria-label="Cachet de cire Lorano"><use href="#waxSeal"/></svg>
           <span class="mono-tag">// DÉMARRER UN PROJET</span>
           <h2>Prêt à avoir un site vitrine qui vous ressemble ?</h2>
           <p>Dites-nous deux mots sur votre activité. Nous étudions votre projet et vous répondons avec une proposition claire sous 24 h ouvrées.</p>
@@ -536,7 +426,7 @@
           <button type="submit" class="btn-vermilion btn-full">RECEVOIR MON DEVIS GRATUIT →</button>
           <p class="form-assure">Gratuit · Sans engagement · Réponse sous 24 h ouvrées</p>
           <p class="form-status" id="formStatus" role="status"></p>
-          <svg class="wax wax-recu" id="waxRecu" aria-hidden="true"><use href="#waxSeal"/></svg>
+          <noscript><p class="form-assure">Activez JavaScript pour envoyer ce formulaire, ou écrivez-nous à contact@lorano.fr.</p></noscript>
         </form>
       </div>
     </section>
@@ -558,7 +448,6 @@
   </footer>
   <div class="mega-wrap" aria-hidden="true">
     <div class="mega" id="mega"><span>l</span><span>o</span><span>r</span><span>a</span><span>n</span><span>o</span></div>
-    <svg class="wax wax-mega wax-drop"><use href="#waxSeal"/></svg>
   </div>
   <a href="#contact" class="sticky-cta" id="stickyCta">Devis gratuit <span aria-hidden="true">→</span></a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -574,6 +463,7 @@
       <div class="pm-body">
         <h3 id="pmTitle">Titre du projet</h3>
         <p id="pmDesc">Description détaillée du projet.</p>
+        <ul class="pm-features" id="pmFeatures"></ul>
         <div class="pm-actions">
           <a href="#" class="btn-outline" id="pmLive" target="_blank" rel="noopener noreferrer" hidden>VOIR LE SITE EN DIRECT ↗</a>
           <button type="button" class="btn-vermilion" id="pmCta">JE VEUX UN PROJET SIMILAIRE →</button>
