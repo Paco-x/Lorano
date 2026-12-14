@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partager une addition | Tablée</title>
+<meta name="description" content="Tablée partage l’addition plat par plat, au centime près. Gratuit, sans compte.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lorano-demo-bar" role="note">Site de démonstration conçu par Lorano · <a href="/#contact">Je veux un site comme celui-ci →</a></div>
+<header class="w"><a class="logo" href="index.html">tablée<b>.</b></a><nav><a href="index.html">Accueil</a><a href="fonctionnement.html">Fonctionnement</a><a href="groupes.html">Pour les groupes</a><a href="aide.html">Aide</a><a class="btn" href="partager.html">Partager</a></nav></header>
+<main>
+<div class="w page">
+<h2>Votre addition</h2>
+<div class="cols">
+<div class="bloc">
+<h2>Qui est à table ?</h2>
+<input id="nom" placeholder="Prénom" maxlength="20" aria-label="Prénom">
+<button class="btn blanc" id="addP">Ajouter la personne</button>
+<div class="chips" id="gens"></div>
+<h2>Qu’avez-vous commandé ?</h2>
+<input id="plat" placeholder="Plat ou boisson" maxlength="40" aria-label="Plat">
+<input id="prix" placeholder="Prix en euros, ex. 14,50" inputmode="decimal" aria-label="Prix">
+<p>Pour qui ?</p><div class="chips" id="qui"></div>
+<button class="btn blanc" id="addA">Ajouter le plat</button>
+<p id="msg" role="status"></p>
+</div>
+<div class="ticket">
+<div id="lignes"></div>
+<label for="tip">Pourboire</label>
+<select id="tip" style="background:#fff;color:#1a2350;border-color:#1a235040"><option value="0">Aucun</option><option value="5">5 %</option><option value="10">10 %</option><option value="15">15 %</option></select>
+<div class="tot" id="total"></div>
+<div id="parts"></div>
+<p style="margin-top:14px"><button class="btn" id="copier">Copier le récapitulatif</button> <button class="x" id="raz">Tout effacer</button></p>
+<textarea id="txt" hidden aria-label="Récapitulatif"></textarea>
+</div>
+</div>
+</div>
+</main>
+<footer class="w pied"><span>Tablée, projet de démonstration réalisé par <a href="https://lorano.fr">Lorano</a>.</span><nav><a href="index.html">Accueil</a><a href="fonctionnement.html">Fonctionnement</a><a href="groupes.html">Pour les groupes</a><a href="aide.html">Aide</a><a href="confidentialite.html">Confidentialité</a></nav></footer>
+<script src="app.js"></script>
+</body>
+</html>
