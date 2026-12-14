@@ -101,8 +101,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawer = document.getElementById('drawer');
   const drawerClose = document.getElementById('drawerClose');
 
+  const setScrollLock = (on) => document.documentElement.classList.toggle('scroll-locked', on);
   const toggleDrawer = (open) => {
     if (!drawer || !burger) return;
+    setScrollLock(open);
     drawer.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
     drawer.setAttribute('aria-hidden', String(!open));
@@ -358,11 +360,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const pmCta = document.getElementById('pmCta');
   const pmLive = document.getElementById('pmLive');
 
+  let modalReturnFocus = null;
   const closeProjectModal = () => {
-    if (!projectModal) return;
+    if (!projectModal || !projectModal.classList.contains('open')) return;
     projectModal.classList.remove('open');
     projectModal.setAttribute('aria-hidden', 'true');
+    setScrollLock(false);
+    if (modalReturnFocus && modalReturnFocus.focus) modalReturnFocus.focus({ preventScroll: true });
   };
+  // Garde le focus clavier dans la fenêtre ouverte
+  if (projectModal) {
+    projectModal.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const f = [...projectModal.querySelectorAll('a[href]:not([hidden]), button:not([disabled])')];
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
 
   ringCards.forEach((card) => {
     if (!card.dataset.clone) {
@@ -393,7 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
       pmDesc.textContent = desc;
       const shot = card.dataset.img;
       pmBanner.style.background = shot
-        ? `linear-gradient(180deg, rgba(11,9,8,0.1) 30%, rgba(11,9,8,0.88) 100%), url("${shot}") center top / cover no-repeat`
+        ? `linear-gradient(180deg, rgba(11,9,8,0) 70%, rgba(22,19,18,0.9) 100%), url("${shot}") center top / cover no-repeat`
         : `linear-gradient(135deg, #16110F 0%, ${accent} 140%)`;
 
       if (pmFeatures) pmFeatures.innerHTML = '';
@@ -415,9 +431,11 @@ document.addEventListener('DOMContentLoaded', () => {
           pmLive.hidden = true;
         }
       }
+      modalReturnFocus = document.activeElement;
       projectModal.classList.add('open');
       projectModal.setAttribute('aria-hidden', 'false');
-      if (pmClose) pmClose.focus();
+      setScrollLock(true);
+      if (pmClose) pmClose.focus({ preventScroll: true });
     });
   });
 

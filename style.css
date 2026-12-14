@@ -1377,3 +1377,14 @@ h1, h2, h3 { text-wrap: balance; }
 .notfound { min-height: 100svh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.2rem; padding: 7rem clamp(1.25rem, 6vw, 5rem) 4rem; max-width: 900px; margin-inline: auto; }
 .notfound h1 { font-size: clamp(2.2rem, 6vw, 4.5rem); }
 .notfound p { color: var(--muted); }
+
+/* ===== Fenêtre d'aperçu : au-dessus de tout, page verrouillée, image propre ===== */
+#ringViewport { isolation: isolate; }
+.modal-backdrop { z-index: 110; overflow-y: auto; overscroll-behavior: contain; }
+.project-modal-card { margin-block: auto; }
+html.scroll-locked { overflow: hidden; scrollbar-gutter: stable; }
+html.scroll-locked body { overflow: hidden; }
+.pm-banner { height: clamp(170px, 34vw, 240px); background-size: cover; }
+.pm-meta { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0 0 .85rem; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .04em; }
+.pm-body .pm-tag { background: none; padding: 0; border-radius: 0; color: var(--accent); font-size: .7rem; }
+.pm-body .pm-loc { color: var(--muted); font-size: .7rem; }
