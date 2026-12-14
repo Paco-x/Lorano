@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1b2d">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Contact et rendez-vous — Cabinet Lauzière &amp; Barrère</title>
+  <meta name="description" content="Prendre rendez-vous avec le cabinet : formulaire, adresse, téléphone et horaires.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-normal-500-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="demo-bar" role="note">Site de démonstration conçu par <strong>Lorano</strong>&nbsp;: ce cabinet est fictif. <a href="/#contact">Je veux un site comme celui-ci →</a></div>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html" aria-label="Cabinet Lauzière &amp; Barrère — Accueil">
+      <span class="brand-mark" aria-hidden="true">LB</span>
+      <span class="brand-text"><strong>Lauzière &amp; Barrère</strong><span>Avocats</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a class="link" href="le-cabinet.html">Le cabinet</a><a class="link" href="domaines.html">Domaines</a><a class="link" href="honoraires.html">Honoraires</a><a class="link" href="actualites.html">Actualités</a><a class="link" href="contact.html" aria-current="page">Contact</a>
+      <a class="btn btn-sm" href="contact.html"><span>Prendre rendez-vous</span><span class="arr" aria-hidden="true">→</span></a>
+    </nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main id="contenu">
+<section class="page-hero">
+  <div class="wrap stagger">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a> <span aria-hidden="true">/</span> Contact</nav>
+    <span class="eyebrow">Contact</span>
+    <h1>Prenons rendez-vous.</h1>
+    <p class="lead">Décrivez-nous brièvement votre situation&nbsp;: nous vous répondons sous 48 h ouvrées pour fixer un rendez-vous, au cabinet ou en visioconférence.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap contact-grid">
+    <form class="form rv" id="rdv" novalidate>
+      <div class="warn">N’indiquez pas ici d’informations très sensibles. Nous les recueillerons lors du rendez-vous, dans le cadre du secret professionnel.</div>
+      <div class="row">
+        <div class="field"><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" required></div>
+        <div class="field"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="family-name" required></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="tel">Téléphone <em>(facultatif)</em></label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="domaine">Domaine concerné</label><select id="domaine" name="domaine"><option>Droit de la famille</option><option>Droit du travail</option><option>Droit pénal</option><option>Droit immobilier</option><option>Droit des affaires</option><option>Je ne sais pas</option></select></div>
+      <div class="field"><label for="message">Votre situation en quelques lignes</label><textarea id="message" name="message" required></textarea></div>
+      <label class="consent"><input type="checkbox" required> <span>J’accepte que mes données soient utilisées pour traiter ma demande de rendez-vous.</span></label>
+      <button class="btn" type="submit"><span>Envoyer ma demande</span><span class="arr" aria-hidden="true">→</span></button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+    <div class="info rv" style="--d:.1s">
+      <div><h3>Le cabinet</h3><p class="big">12 rue des Arènes<br>40000 Mont-de-Marsan</p><p style="margin-top:.4rem">Accessible aux personnes à mobilité réduite. Stationnement public à proximité.</p></div>
+      <div><h3>Nous joindre</h3><p class="big"><a href="tel:+33558000000">05&nbsp;58&nbsp;00&nbsp;00&nbsp;00</a></p><p>contact@cabinet-lauziere.example</p></div>
+      <div><h3>Horaires</h3>
+        <table class="hours"><tbody>
+          <tr><td>Lundi – jeudi</td><td>9 h – 12 h 30 · 14 h – 18 h</td></tr>
+          <tr><td>Vendredi</td><td>9 h – 12 h 30 · 14 h – 17 h</td></tr>
+          <tr><td>Samedi – dimanche</td><td>Fermé</td></tr>
+        </tbody></table>
+      </div>
+      <div class="urgent"><h3>Urgence pénale</h3><p>Vous ou un proche êtes en garde à vue&nbsp;? Appelez directement le cabinet&nbsp;: nous intervenons dans les meilleurs délais.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Cabinet Lauzière &amp; Barrère — Accueil">
+          <span class="brand-mark" aria-hidden="true">LB</span>
+          <span class="brand-text"><strong style="color:#f6f1e7">Lauzière &amp; Barrère</strong><span>Avocats</span></span>
+        </a>
+        <p style="margin-top:1.2rem;max-width:34ch">Cabinet indépendant au barreau des Landes. Droit de la famille, du travail, pénal, immobilier et des affaires.</p>
+      </div>
+      <div><h4>Domaines</h4><ul><li><a href="droit-de-la-famille.html">Droit de la famille</a></li><li><a href="droit-du-travail.html">Droit du travail</a></li><li><a href="droit-penal.html">Droit pénal</a></li><li><a href="droit-immobilier.html">Droit immobilier</a></li><li><a href="droit-des-affaires.html">Droit des affaires</a></li></ul></div>
+      <div><h4>Le cabinet</h4><ul>
+        <li><a href="le-cabinet.html">Qui sommes-nous</a></li>
+        <li><a href="honoraires.html">Honoraires</a></li>
+        <li><a href="actualites.html">Actualités</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+      </ul></div>
+      <div><h4>Nous trouver</h4>
+        <p>12 rue des Arènes<br>40000 Mont-de-Marsan</p>
+        <p><a href="tel:+33558000000">05&nbsp;58&nbsp;00&nbsp;00&nbsp;00</a></p>
+        <p>Lundi – vendredi<br>9 h – 12 h 30 · 14 h – 18 h</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Cabinet Lauzière &amp; Barrère — cabinet fictif.</span>
+      <span>Site de démonstration réalisé par <a href="/">Lorano</a> · <a href="/#contact">Créer le vôtre</a></span>
+    </div>
+  </div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
