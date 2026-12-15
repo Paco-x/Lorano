@@ -30,5 +30,5 @@ Ajouter : formulaire court, réponses aux objections (FAQ : prix, délai, engage
 - Push direct sur `main` autorisé par le propriétaire (Cloudflare redéploie). Branche de travail : `claude/gallant-shannon-3wv2ct`, fast-forward de `main` puis push des deux.
 - CSP stricte (`_headers`) : scripts et polices en `'self'` uniquement, pas de script inline, pas de ressource externe.
 - Démos du portfolio : `demos/<nom>/`, toujours `noindex`, bandeau « site de démonstration conçu par Lorano », entreprise fictive signalée comme telle, formulaires simulés (rien n'est envoyé), tarifs/avis marqués d'exemple.
-- Les démos « cabinet-lauziere » et « plomberie-dufau » sont générées : `python3 tools/demo-cabinet/build.py` et `python3 tools/demo-artisan/build.py` (le dossier `tools/` n'est pas déployé, voir `.assetsignore`).
+- Les démos « cabinet-lauziere », « plomberie-dufau » et « rampe-coaching » sont générées : `python3 tools/demo-cabinet/build.py`, `python3 tools/demo-artisan/build.py` et `python3 tools/demo-coaching/build.py` (le dossier `tools/` n'est pas déployé, voir `.assetsignore`). Après un changement de CSS, relancer le build (le CSS publié est une copie).
 - Test local : serveur statique qui rejoue le CSP de `_headers`, Playwright (Chromium) pour captures et vérification d'erreurs, contrôle à 1366 px et 390 px, aucun débordement horizontal.
