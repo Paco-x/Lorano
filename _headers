@@ -11,3 +11,19 @@
 
 /favicon.svg
   Cache-Control: public, max-age=604800
+
+# Empêche Cloudflare d'injecter ses scripts de mesure (bloqués par la CSP, ils ne servent qu'à faire des erreurs en console)
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/mentions-legales.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/demos/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
