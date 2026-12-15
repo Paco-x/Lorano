@@ -329,3 +329,12 @@ input:focus, select:focus, textarea:focus { outline: none; box-shadow: 4px 4px 0
 @media (prefers-reduced-motion: reduce) { .situations { opacity: 1; } }
 
 .hero-grid>*,.cols-2>*,.layout>*,.contact-grid>*{min-width:0}
+
+/* photos */
+.has-photo { position: relative; overflow: hidden; }
+.has-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+.post:hover .has-photo img { transform: scale(1.04); }
+.phot { margin: 0 0 2rem; border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: var(--bord); }
+.phot img { display: block; width: 100%; height: auto; aspect-ratio: 16/8; object-fit: cover; }
+.article .phot { margin-bottom: 2rem; }
+@media (prefers-reduced-motion: reduce) { .has-photo img { transition: none; } }

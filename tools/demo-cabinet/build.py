@@ -405,10 +405,33 @@ def post_cards(items):
     out = []
     for i, a in enumerate(items):
         out.append(f'''<a class="post rv" style="--d:{i * .1:.1f}s" href="{a['slug']}.html">
-  <div class="thumb">{icon(a['icon'], 52)}</div>
+  <div class="thumb has-photo">{photo(ARTICLE_PHOTO[a['slug']])}</div>
   <div class="body"><span class="meta">{a['cat']} · {a['date']}</span><h3>{a['title']}</h3><p>{a['excerpt']}</p><span class="textlink">Lire l’article →</span></div>
 </a>''')
     return '<div class="posts">' + ''.join(out) + '</div>'
+
+
+# ---------- Photos (Unsplash, licence libre) ----------
+# Fichiers dans tools/demo-cabinet/img/, copiés vers demos/cabinet-lauziere/assets/img/.
+PHOTOS = {
+    'couple': ('Couple de seniors lisant ensemble un document', 1100, 733),
+    'signature': ('Main qui signe un document sur un bureau', 1100, 733),
+    'tribunal': ('Salle d’audience en boiseries avec rideau rouge', 1100, 733),
+    'maison': ('Maison individuelle entourée d’un jardin', 1100, 733),
+    'poignee': ('Poignée de main entre deux personnes lors d’un rendez-vous', 1100, 733),
+    'bibliotheque': ('Bibliothèque ancienne et bustes de penseurs', 1100, 733),
+    'justice': ('Statue de la Justice tenant une balance', 1400, 787),
+}
+DOMAIN_PHOTO = {'droit-de-la-famille': 'couple', 'droit-du-travail': 'signature', 'droit-penal': 'tribunal',
+                'droit-immobilier': 'maison', 'droit-des-affaires': 'poignee'}
+ARTICLE_PHOTO = {'actu-contester-un-licenciement': 'signature', 'actu-divorce-consentement-mutuel': 'couple',
+                 'actu-garde-a-vue-vos-droits': 'tribunal'}
+
+
+def photo(name, lazy=True):
+    alt, w, h = PHOTOS[name]
+    return (f'<img src="assets/img/{name}.jpg" alt="{alt}" width="{w}" height="{h}" decoding="async"'
+            + (' loading="lazy"' if lazy else '') + '>')
 
 
 # ---------- Pages ----------
@@ -516,6 +539,7 @@ def build_index():
       <span class="eyebrow">Vos questions</span>
       <h2>Ce que l’on nous demande <em>avant d’appeler.</em></h2>
       <p class="lead" style="margin-top:1.1rem">Prix, engagement, visioconférence : les réponses aux hésitations les plus fréquentes.</p>
+      <figure class="phot" style="margin-top:2rem">{photo('couple')}</figure>
     </div>
     <div class="rv" style="--d:.12s">{faq_html(HOME_FAQ)}</div>
   </div>
@@ -554,6 +578,7 @@ def build_cabinet():
 <section class="section">
   <div class="wrap cols-2">
     <div class="prose rv">
+      <figure class="phot">{photo('bibliotheque', lazy=False)}</figure>
       <h2>Notre histoire</h2>
       <p>Le cabinet a été fondé en 2009 par Me Claire Lauzière, rejointe en 2013 par Me Thomas Barrère. Il a grandi sans jamais perdre ce qui fait sa différence : chaque dossier est suivi par un avocat identifié, que vous pouvez joindre directement.</p>
       <p>Nous avons choisi de ne pas être généralistes à tout prix. Nos cinq domaines d’intervention se répondent : une séparation a des conséquences patrimoniales, un litige de travail peut s’accompagner d’une procédure pénale, un chef d’entreprise a aussi une vie de famille.</p>
@@ -580,6 +605,7 @@ def build_cabinet():
     <div class="rv">
       <span class="eyebrow">Notre déontologie</span>
       <h2 style="font-size:clamp(2rem,4vw,3rem);font-weight:500">Une profession encadrée, pour votre protection.</h2>
+      <figure class="phot" style="margin-top:2rem">{photo('justice')}</figure>
     </div>
     <div class="prose rv" style="--d:.1s">
       <p>Les avocats sont soumis à des règles professionnelles strictes : secret professionnel, indépendance, prévention des conflits d’intérêts, loyauté envers le client et respect de la partie adverse.</p>
@@ -628,6 +654,7 @@ def build_domain(d):
 <section class="section">
   <div class="wrap layout">
     <div class="prose">
+      <figure class="phot rv">{photo(DOMAIN_PHOTO[d['slug']], lazy=False)}</figure>
       <div class="rv">
         <h2>Dans quels cas nous consulter</h2>
         <ul class="checks">{cases}</ul>
@@ -728,6 +755,7 @@ def build_article(a):
 <section class="section">
   <div class="wrap layout">
     <article class="prose article rv">
+      <figure class="phot">{photo(ARTICLE_PHOTO[a['slug']], lazy=False)}</figure>
       {a['body']}
       <p class="disclaimer">Article d’information générale, daté de {a['date']}. Il ne remplace pas une consultation : le droit évolue et chaque situation est différente.</p>
     </article>
@@ -792,6 +820,8 @@ def build_mentions():
       <h2>Site de démonstration</h2>
       <p>Ce site est un exemple de réalisation conçu par Lorano pour son portfolio. Le « {FIRM_H} », ses avocats, son adresse, ses coordonnées, ses tarifs et ses articles sont fictifs. Toute ressemblance avec un cabinet existant serait fortuite. Aucun message envoyé via le formulaire n’est transmis.</p>
       <p>Les contenus juridiques sont donnés à titre d’illustration et d’information générale ; ils ne constituent pas un conseil juridique.</p>
+      <h2>Crédits photos</h2>
+      <p>Les photographies de ce site de démonstration proviennent d’Unsplash (licence libre). Elles illustrent l’ambiance du métier et ne représentent ni de vrais clients ni les avocats du cabinet fictif.</p>
       <h2>Ce que contiendrait un site réel</h2>
       <p>Pour un cabinet d’avocats réel, les mentions légales indiquent notamment :</p>
       <ul>
@@ -829,6 +859,9 @@ def main():
     fd = os.path.join(OUT, 'assets', 'fonts')
     shutil.rmtree(fd, ignore_errors=True)
     shutil.copytree(os.path.join(HERE, 'fonts'), fd)
+    idir = os.path.join(OUT, 'assets', 'img')
+    shutil.rmtree(idir, ignore_errors=True)
+    shutil.copytree(os.path.join(HERE, 'img'), idir)
     open(os.path.join(OUT, 'favicon.svg'), 'w').write(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#6b1526"/>'
         '<text x="32" y="50" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="52" fill="#e3b23c">&amp;</text></svg>')

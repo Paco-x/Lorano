@@ -406,3 +406,13 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px var(--
 
 .layout>*,.cols-2>*,.contact-grid>*,.urgence-in>*{min-width:0}
 .prose{overflow-wrap:break-word}
+
+/* photos */
+.has-photo{position:relative;overflow:hidden}
+.has-photo::before{display:none}
+.has-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.proj:hover .has-photo img,.post:hover .has-photo img{transform:scale(1.04)}
+.phot{margin:0 0 2.2rem;border:var(--bd);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);background:var(--yellow)}
+.phot img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover}
+.cols-2>.prose>.phot{margin-bottom:1.6rem}
+@media (prefers-reduced-motion:reduce){.has-photo img{transition:none}}

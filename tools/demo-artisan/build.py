@@ -299,6 +299,32 @@ TEAM = [
 ]
 
 # ---------- Gabarits ----------
+# ---------- Photos (Unsplash, licence libre) ----------
+# Fichiers dans tools/demo-artisan/img/, copiés vers demos/plomberie-dufau/assets/img/.
+PHOTOS = {
+    'tuyauterie': 'Tuyauterie de chauffage et vannes sur un mur de briques',
+    'vanne': 'Canalisation d’eau avec vannes bleues dans une tranchée',
+    'chauffe-eau': 'Plombier serrant un raccord sur un chauffe-eau avec une pince multiprise',
+    'salle-de-bain': 'Salle de bain lumineuse avec douche vitrée et meuble vasque',
+    'baignoire': 'Salle de bain claire avec baignoire îlot et vasque',
+    'maison': 'Maison individuelle avec jardin',
+    'radiateur': 'Radiateur blanc sous une fenêtre',
+    'flamme': 'Flammes bleues du brûleur d’une chaudière gaz',
+    'thermostat': 'Thermostat connecté fixé au mur',
+    'robinet': 'Main ouvrant un robinet, eau qui jaillit dans l’évier',
+}
+PROJECT_PHOTO = {'t2': 'flamme', 't1': 'baignoire', 't3': 'maison', 't4': 'vanne', 't5': 'salle-de-bain', 't6': 'tuyauterie'}
+SERVICE_PHOTO = {'depannage-plomberie': 'chauffe-eau', 'chauffage-chaudiere': 'radiateur', 'pompe-a-chaleur': 'maison',
+                 'salle-de-bain': 'salle-de-bain', 'entretien-contrat': 'thermostat'}
+ARTICLE_PHOTO = {'conseil-fuite-d-eau-bons-reflexes': 'robinet', 'conseil-quand-remplacer-sa-chaudiere': 'flamme',
+                 'conseil-pompe-a-chaleur-ce-quil-faut-savoir': 'thermostat'}
+
+
+def photo(name, lazy=True):
+    return (f'<img src="assets/img/{name}.jpg" alt="{PHOTOS[name]}" width="1100" height="733" decoding="async"'
+            + (' loading="lazy"' if lazy else '') + '>')
+
+
 def esc_attr(s):
     return s.replace('&', '&amp;').replace('"', '&quot;')
 
@@ -465,7 +491,7 @@ def project_cards(items):
     out = []
     for i, (cls, ic, lieu, title, desc, duree, budget) in enumerate(items):
         out.append(f'''<article class="proj rv" style="--d:{(i % 3) * .08:.2f}s">
-  <div class="pthumb {cls}">{icon(ic, 84, 'pico')}</div>
+  <div class="pthumb {cls} has-photo">{photo(PROJECT_PHOTO[cls])}</div>
   <div class="pbody"><span class="meta">{lieu}</span><h3>{title}</h3><p>{desc}</p>
   <dl><div><dt>Durée</dt><dd>{duree}</dd></div><div><dt>Budget</dt><dd>{budget}</dd></div></dl></div>
 </article>''')
@@ -476,7 +502,7 @@ def post_cards(items):
     out = []
     for i, a in enumerate(items):
         out.append(f'''<a class="post rv" style="--d:{i * .1:.1f}s" href="{a['slug']}.html">
-  <div class="thumb {a['thumb']}">{icon(a['icon'], 56, 'pico')}</div>
+  <div class="thumb {a['thumb']} has-photo">{photo(ARTICLE_PHOTO[a['slug']])}</div>
   <div class="body"><span class="meta">{a['cat']} · {a['date']}</span><h3>{a['title']}</h3><p>{a['excerpt']}</p><span class="go">Lire l’article →</span></div>
 </a>''')
     return '<div class="posts">' + ''.join(out) + '</div>'
@@ -690,6 +716,7 @@ def build_service(s):
 <section class="section">
   <div class="wrap layout">
     <div class="prose">
+      <figure class="phot rv">{photo(SERVICE_PHOTO[s['slug']], lazy=False)}</figure>
       <div class="rv">
         <h2>Ce que nous faisons</h2>
         <ul class="checks">{cases}</ul>
@@ -858,6 +885,7 @@ def build_entreprise():
 <section class="section">
   <div class="wrap cols-2">
     <div class="prose rv">
+      <figure class="phot">{photo('tuyauterie')}</figure>
       <h2>Notre histoire</h2>
       <p>Julien Dufau a créé l’entreprise en 2004, après dix ans passés chez d’autres artisans. Parti d’un seul camion, il a construit une équipe qui répond aujourd’hui à plus de 1&nbsp;800 demandes par an autour de Dax.</p>
       <p>La clé, c’est la confiance : un devis écrit, un prix annoncé avant d’intervenir, des délais tenus et des conseils honnêtes, même quand cela veut dire proposer une réparation plutôt qu’un remplacement.</p>
@@ -1046,6 +1074,8 @@ def build_mentions():
       <p>Ce site de démonstration est hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.</p>
       <h2>Données personnelles et cookies</h2>
       <p>Ce site n’utilise aucun cookie de suivi et ne collecte aucune donnée : les formulaires sont des simulations.</p>
+      <h2>Crédits photos</h2>
+      <p>Les photographies de ce site de démonstration proviennent d’Unsplash (licence libre). Elles illustrent l’ambiance du métier et ne représentent pas de vrais chantiers de l’entreprise fictive.</p>
       <h2>Réalisation</h2>
       <p><a href="/">Lorano</a> — création de sites vitrines sur mesure dans les Landes et en Aquitaine.</p>
     </div>
@@ -1067,6 +1097,9 @@ def main():
     fd = os.path.join(OUT, 'assets', 'fonts')
     shutil.rmtree(fd, ignore_errors=True)
     shutil.copytree(os.path.join(HERE, 'fonts'), fd)
+    idir = os.path.join(OUT, 'assets', 'img')
+    shutil.rmtree(idir, ignore_errors=True)
+    shutil.copytree(os.path.join(HERE, 'img'), idir)
     open(os.path.join(OUT, 'favicon.svg'), 'w').write(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#ffc21a"/>'
         '<path d="M32 8C23 19 14 27 14 38a18 18 0 0 0 36 0C50 27 41 19 32 8z" fill="#14110f"/>'
