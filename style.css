@@ -122,15 +122,6 @@ a {
   border-block: 1px solid var(--line);
 }
 
-.mono-tag {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  margin-bottom: 0.85rem;
-}
-
 /* ================= NAVBAR STUDIO ================= */
 .navbar {
   position: fixed;
