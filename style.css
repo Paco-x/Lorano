@@ -1,55 +1,18 @@
-/* Plus Jakarta Sans latin-ext */
+/* Polices : Helvetica (équivalent libre Inter) pour le texte, Futura (équivalent libre Jost) pour les titres */
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/assets/fonts/inter-400-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Jost';
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url(/assets/fonts/plus-jakarta-sans-400-800-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Plus Jakarta Sans latin */
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url(/assets/fonts/plus-jakarta-sans-400-800-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* Space Mono latin-ext */
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/assets/fonts/space-mono-400-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Space Mono latin */
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/assets/fonts/space-mono-400-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* Space Mono latin-ext */
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/assets/fonts/space-mono-700-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Space Mono latin */
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/assets/fonts/space-mono-700-latin.woff2) format('woff2');
+  src: url(/assets/fonts/jost-400-800-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -64,8 +27,9 @@
   --accent: #FF3D00;
   --accent-hover: #FF5722;
   --terracotta: #8C2307;
-  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-mono: 'Space Mono', monospace;
+  --font-display: 'Jost', 'Futura', 'Century Gothic', 'Avenir Next', sans-serif;
+  --font-body: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-body);
 }
 
 *, *::before, *::after {
@@ -81,7 +45,7 @@ body {
   margin: 0;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -89,6 +53,7 @@ body {
 }
 
 h1, h2, h3 {
+  font-family: var(--font-display);
   margin: 0;
   letter-spacing: -0.035em;
   line-height: 1.05;
@@ -381,7 +346,7 @@ a {
   background: transparent;
   border: none;
   color: var(--ink);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.88rem;
   outline: none;
 }
@@ -764,7 +729,7 @@ a {
   border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--surface);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.94rem;
   color: var(--ink);
   transition: border-color 0.2s ease;
@@ -1063,7 +1028,7 @@ a {
 .ck-btn {
   padding: 0.85rem 1rem;
   border-radius: 999px;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.94rem;
   cursor: pointer;
@@ -1103,7 +1068,7 @@ a {
   background: none;
   border: none;
   color: #E4E4E7;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.88rem;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -1170,7 +1135,7 @@ a {
 .cta-points { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .45rem; font-size: .95rem; }
 .cta-points li::before { content: "✓"; color: var(--accent); font-weight: 700; margin-right: .6rem; }
 
-.mega { overflow: hidden; text-align: center; font-weight: 800; font-size: clamp(6rem, 25vw, 23rem); letter-spacing: -.07em; line-height: .78; color: transparent; -webkit-text-stroke: 1px rgba(250,247,242,.12); user-select: none; margin-top: 1rem; padding-bottom: .04em; }
+.mega { font-family: var(--font-display); overflow: hidden; text-align: center; font-weight: 800; font-size: clamp(6rem, 25vw, 23rem); letter-spacing: -.07em; line-height: .78; color: transparent; -webkit-text-stroke: 1px rgba(250,247,242,.12); user-select: none; margin-top: 1rem; padding-bottom: .04em; }
 
 /* Page mentions légales */
 .legal { max-width: 760px; margin: 0 auto; padding: 7rem 1.25rem 4rem; }
@@ -1198,7 +1163,7 @@ a {
 .hero-prompt input { min-width: 0; padding-block: .7rem; text-overflow: ellipsis; }
 .prompt-submit { flex: none; width: 44px; height: 44px; margin-left: .25rem; }
 .prompt-chips { margin-top: .9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 560px; }
-.chip { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); color: var(--ink); font-family: var(--font-display); font-size: .78rem; padding: .42rem .85rem; border-radius: 999px; cursor: pointer; transition: background .2s, border-color .2s; }
+.chip { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); color: var(--ink); font-family: var(--font-body); font-size: .78rem; padding: .42rem .85rem; border-radius: 999px; cursor: pointer; transition: background .2s, border-color .2s; }
 .chip:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.5); }
 .hero-chat { margin-top: 1rem; width: 100%; max-width: 560px; text-align: left; background: rgba(11,9,8,.78); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.18); }
 .hero-chat[hidden] { display: none; }
