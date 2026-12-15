@@ -14,6 +14,7 @@
   var nav = document.getElementById('nav');
   var setMenu = function (open) {
     if (!burger || !nav) return;
+    if (open && header) nav.style.setProperty('--nav-top', Math.round(header.getBoundingClientRect().bottom) + 'px');
     nav.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
@@ -23,7 +24,7 @@
     burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 860) setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 900) setMenu(false); });
   }
 
   // Apparition au scroll

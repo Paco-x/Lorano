@@ -205,11 +205,12 @@
     }
   });
 
-  // Pré-sélection depuis un lien (?type=pac)
+  // Pré-sélection depuis un lien (?type=pac) : le besoin est déjà choisi, on passe à l'étape suivante
   var m = /[?&]type=([a-z]+)/.exec(window.location.search);
+  var pre = false;
   if (m && TYPES[m[1]]) {
     var r = quiz.querySelector('input[name="type"][value="' + m[1] + '"]');
-    if (r) { r.checked = true; r.closest('.opt').classList.add('sel'); }
+    if (r) { r.checked = true; r.closest('.opt').classList.add('sel'); pre = true; }
   }
-  show(0);
+  show(pre ? 1 : 0);
 })();

@@ -21,7 +21,6 @@ NAV = [
     ('domaines.html', 'Domaines'),
     ('honoraires.html', 'Honoraires'),
     ('actualites.html', 'Actualités'),
-    ('contact.html', 'Contact'),
 ]
 
 # ---------- Icônes ----------
@@ -40,16 +39,7 @@ def icon(name, size=48):
             % (size, size, paths[name]))
 
 
-SCALES_ART = '''<svg viewBox="0 0 200 230" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Balance de la justice">
-  <path class="draw" pathLength="1" d="M100 58V196"/>
-  <path class="draw d2" pathLength="1" d="M66 200h68M78 192h44"/>
-  <circle class="draw d2" pathLength="1" cx="100" cy="46" r="6"/>
-  <g class="beam">
-    <path class="draw d2" pathLength="1" d="M26 62h148"/>
-    <path class="draw d3" pathLength="1" d="M26 62 8 124M26 62l18 62M174 62l-18 62M174 62l18 62"/>
-    <path class="draw d3" pathLength="1" d="M4 124a22 22 0 0 0 44 0zM152 124a22 22 0 0 0 44 0z"/>
-  </g>
-</svg>'''
+
 
 # ---------- Contenu : domaines ----------
 DOMAINS = [
@@ -249,12 +239,12 @@ def head(title, desc, extra=''):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f1b2d">
+  <meta name="theme-color" content="#f4ede0">
   <meta name="robots" content="noindex, nofollow">
   <title>{title.replace('&', '&amp;')}</title>
   <meta name="description" content="{esc_attr(desc)}">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/cormorant-garamond-normal-500-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bodoni-moda-normal-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">{extra}
 </head>
 <body>
@@ -271,12 +261,12 @@ def header(active):
     return f'''<header class="site-header">
   <div class="wrap header-in">
     <a class="brand" href="index.html" aria-label="{FIRM_H} — Accueil">
-      <span class="brand-mark" aria-hidden="true">LB</span>
-      <span class="brand-text"><strong>Lauzière &amp; Barrère</strong><span>Avocats</span></span>
+      <strong>Lauzière <i>&amp;</i> Barrère</strong><span>Avocats · Barreau des Landes</span>
     </a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       {''.join(links)}
-      <a class="btn btn-sm" href="contact.html"><span>Prendre rendez-vous</span><span class="arr" aria-hidden="true">→</span></a>
+      <a class="tel" href="tel:{PHONE_HREF}">{PHONE}</a>
+      <a class="btn btn-sm" href="contact.html"><span>Rendez-vous</span><span class="arr" aria-hidden="true">→</span></a>
     </nav>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
   </div>
@@ -306,10 +296,7 @@ def footer():
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="index.html" aria-label="{FIRM_H} — Accueil">
-          <span class="brand-mark" aria-hidden="true">LB</span>
-          <span class="brand-text"><strong style="color:#f6f1e7">Lauzière &amp; Barrère</strong><span>Avocats</span></span>
-        </a>
+        <a class="brand" href="index.html" aria-label="{FIRM_H} — Accueil"><strong>Lauzière <i>&amp;</i> Barrère</strong><span>Avocats · Barreau des Landes</span></a>
         <p style="margin-top:1.2rem;max-width:34ch">Cabinet indépendant au barreau des Landes. Droit de la famille, du travail, pénal, immobilier et des affaires.</p>
       </div>
       <div><h4>Domaines</h4><ul>{dom}</ul></div>
@@ -332,6 +319,10 @@ def footer():
     </div>
   </div>
 </footer>
+<nav class="mbar" aria-label="Contact rapide">
+  <a href="tel:{PHONE_HREF}">Appeler</a>
+  <a class="p" href="contact.html">Rendez-vous</a>
+</nav>
 <script src="app.js" defer></script>
 </body>
 </html>
@@ -421,6 +412,22 @@ def post_cards(items):
 
 
 # ---------- Pages ----------
+SITUATIONS = [
+    ('droit-de-la-famille', 'Je divorce ou je me sépare', 'Enfants, pension, logement, partage : savoir ce qui vous attend et décider sereinement.'),
+    ('droit-du-travail', 'Je suis licencié(e) ou en conflit au travail', 'Licenciement, rupture conventionnelle, harcèlement, salaires impayés : vos droits et les délais à respecter.'),
+    ('droit-penal', 'Je suis en garde à vue, ou un proche l’est', 'Un avocat dès les premières heures. Victimes aussi : plainte, indemnisation, audience.'),
+    ('droit-immobilier', 'J’ai un litige de logement, de bail ou de travaux', 'Loyers impayés, congé, voisinage, vice caché, malfaçons : on règle, à l’amiable d’abord.'),
+    ('droit-des-affaires', 'Je dirige une entreprise ou je m’installe', 'Société, associés, contrats, impayés : des conseils concrets pour les TPE et les artisans.'),
+]
+
+HOME_FAQ = [
+    ('Combien coûte le premier rendez-vous ?', '90 € TTC pour 45 minutes, au cabinet ou en visioconférence. Le prix vous est annoncé avant de réserver. Si vous avez une assurance protection juridique, elle peut en prendre une partie en charge : nous vous aidons à le vérifier.'),
+    ('Ce premier rendez-vous m’engage-t-il ?', 'Non. Vous exposez votre situation, nous vous expliquons vos options, les délais, les risques et le coût. Vous repartez avec une orientation claire et vous décidez ensuite, librement, de nous confier ou non votre dossier.'),
+    ('Et si je n’ai pas les moyens ?', 'Selon vos ressources, l’aide juridictionnelle peut prendre en charge tout ou partie des frais. Un paiement échelonné peut aussi être convenu. Parlons-en dès l’appel : mieux vaut le savoir avant que renoncer.'),
+    ('Puis-je consulter en visioconférence ?', 'Oui. Utile si vous travaillez, si vous êtes loin de Mont-de-Marsan ou si vous préférez ne pas vous déplacer. Le rendez-vous est aussi confidentiel qu’au cabinet.'),
+]
+
+
 def build_index():
     ld = {
         '@context': 'https://schema.org', '@type': 'LegalService', 'name': FIRM,
@@ -429,58 +436,95 @@ def build_index():
         'telephone': PHONE_HREF, 'areaServed': 'Landes',
     }
     extra = '\n  <script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'
+    sit_links = ''.join(f'<li><a href="{slug}.html"><span>{label}</span><b aria-hidden="true">→</b></a></li>' for slug, label, _ in SITUATIONS)
+    sit_rows = ''.join(
+        f'''<a class="rv" style="--d:{i * .05:.2f}s" href="{slug}.html"><span class="num">{i + 1:02d}</span><div><h3>{label}</h3><p>{txt}</p></div><span class="go">Voir comment on vous aide</span></a>'''
+        for i, (slug, label, txt) in enumerate(SITUATIONS))
     body = f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="stagger">
-      <span class="eyebrow">Avocats · Mont-de-Marsan</span>
-      <h1>Défendre vos droits avec rigueur et <em>humanité.</em></h1>
-      <p class="lead">Cabinet indépendant en droit de la famille, du travail, pénal, immobilier et des affaires. Un interlocuteur unique, un honoraire annoncé dès le premier rendez-vous.</p>
+      <span class="eyebrow">Avocats à Mont-de-Marsan</span>
+      <h1>Un problème juridique ? <em>Un avocat vous reçoit sous&nbsp;48&nbsp;h.</em></h1>
+      <p class="lead">Divorce, licenciement, garde à vue, litige de logement ou d’entreprise : nous vous écoutons, vous expliquons vos options et vous annonçons nos honoraires avant d’agir.</p>
       <div class="hero-cta">
         <a class="btn" href="contact.html"><span>Prendre rendez-vous</span><span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn light" href="domaines.html">Nos domaines</a>
+        <a class="btn light" href="tel:{PHONE_HREF}">{PHONE}</a>
       </div>
-      <ul class="assure"><li>Rendez-vous sous 48 h ouvrées</li><li>Secret professionnel</li><li>Convention d’honoraires écrite</li></ul>
+      <ul class="proof"><li>1<sup>er</sup> rendez-vous : 90&nbsp;€, 45 min</li><li>Honoraires écrits avant d’agir</li><li>Secret professionnel</li></ul>
     </div>
-    <div class="hero-art">
-      {SCALES_ART}
-      <div class="hero-badge"><strong>Depuis 2009</strong>au service des particuliers et des entreprises des Landes.</div>
-    </div>
+    <aside class="situations" aria-labelledby="sit-title">
+      <h2 id="sit-title">Quelle est votre situation&nbsp;?</h2>
+      <ul>{sit_links}</ul>
+      <p class="urgent-line">En garde à vue ? <a href="tel:{PHONE_HREF}">Appelez maintenant : {PHONE}</a></p>
+    </aside>
   </div>
 </section>
-<section class="facts" aria-label="Le cabinet en chiffres">
+<section class="trust" aria-label="Nos engagements">
   <div class="wrap"><ul>
-    <li><strong>2009</strong><span>Année de création</span></li>
-    <li><strong>3</strong><span>Avocats</span></li>
-    <li><strong>5</strong><span>Domaines d’intervention</span></li>
-    <li><strong>48 h</strong><span>Délai de rendez-vous</span></li>
+    <li><strong>48 h</strong>pour obtenir un rendez-vous</li>
+    <li><strong>90 €</strong>le premier rendez-vous de 45 minutes, prix annoncé</li>
+    <li><strong>100 %</strong>des honoraires fixés par écrit avant de commencer</li>
+    <li><strong>2009</strong>cabinet indépendant, inscrit au barreau des Landes</li>
   </ul></div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <div class="split">
-      <div class="head rv"><span class="eyebrow">Domaines d’intervention</span><h2>Une expertise claire, pour chaque étape de votre vie.</h2></div>
-      <a class="textlink rv" href="domaines.html">Tous nos domaines →</a>
-    </div>
-    {dcards()}
+    <div class="head rv"><span class="eyebrow">Votre situation</span><h2>Dites-nous ce qui vous arrive. <em>Nous vous disons quoi faire.</em></h2></div>
+    <div class="sit-list">{sit_rows}</div>
   </div>
 </section>
 
 <section class="section dark">
   <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Notre méthode</span><h2>Écouter, décider, défendre.</h2></div>
+    <div class="head rv"><span class="eyebrow">Comment ça se passe</span><h2>Trois étapes, <em>sans jargon.</em></h2></div>
     <ol class="steps">
-      <li class="rv"><span class="n">1</span><h3>Écouter</h3><p>Un premier rendez-vous pour comprendre votre situation, vos priorités et ce que vous craignez. Rien n’est jugé, tout est confidentiel.</p></li>
-      <li class="rv" style="--d:.12s"><span class="n">2</span><h3>Décider ensemble</h3><p>Nous vous exposons les options, leurs délais, leurs risques et leur coût. Vous choisissez en connaissance de cause.</p></li>
-      <li class="rv" style="--d:.24s"><span class="n">3</span><h3>Défendre</h3><p>Négociation d’abord, procédure si nécessaire. Vous êtes tenu informé à chaque étape, sans jargon.</p></li>
+      <li class="rv"><span class="n">1</span><h3>Vous appelez ou réservez</h3><p>Un rendez-vous sous 48 h ouvrées, au cabinet ou en visioconférence. Le prix est annoncé avant de réserver.</p></li>
+      <li class="rv" style="--d:.12s"><span class="n">2</span><h3>Nous faisons le point</h3><p>Vous exposez votre situation. Nous vous expliquons vos options, leurs délais, leurs risques et leur coût. Rien n’est jugé.</p></li>
+      <li class="rv" style="--d:.24s"><span class="n">3</span><h3>Vous décidez</h3><p>Si vous nous confiez votre dossier, une convention d’honoraires écrite fixe la mission et le prix. Vous êtes informé à chaque étape.</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap cols-2">
+    <div class="rv">
+      <span class="eyebrow">Honoraires</span>
+      <h2>Le prix, <em>avant d’agir.</em></h2>
+      <p class="lead" style="margin:1.1rem 0 1.4rem">Pas de mauvaise surprise : chaque dossier fait l’objet d’une convention écrite qui précise la mission et le mode de calcul des honoraires.</p>
+      <ul class="checks" style="margin-bottom:2rem">
+        <li>Convention d’honoraires remise avant le début de la mission</li>
+        <li>Forfait, taux horaire ou formule mixte selon le dossier</li>
+        <li>Aide juridictionnelle et protection juridique étudiées avec vous</li>
+      </ul>
+      <a class="btn" href="honoraires.html"><span>Comprendre nos honoraires</span><span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="rv" style="--d:.12s">
+      <div class="price">
+        <div class="price-row"><div><strong>Premier rendez-vous</strong><br><span>45 minutes, cabinet ou visioconférence</span></div><span></span><b>90 €</b></div>
+        <div class="price-row"><div><strong>Consultation de suivi</strong><br><span>30 minutes</span></div><span></span><b>60 €</b></div>
+        <div class="price-row"><div><strong>Dossier contentieux</strong><br><span>Devis après étude du dossier</span></div><span></span><b>Devis</b></div>
+      </div>
+      <p class="note">Montants indicatifs, TTC — cabinet fictif, site de démonstration.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap cols-2">
+    <div class="rv">
+      <span class="eyebrow">Vos questions</span>
+      <h2>Ce que l’on nous demande <em>avant d’appeler.</em></h2>
+      <p class="lead" style="margin-top:1.1rem">Prix, engagement, visioconférence : les réponses aux hésitations les plus fréquentes.</p>
+    </div>
+    <div class="rv" style="--d:.12s">{faq_html(HOME_FAQ)}</div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
     <div class="split">
-      <div class="head rv"><span class="eyebrow">Le cabinet</span><h2>Trois avocats, un même engagement.</h2></div>
+      <div class="head rv"><span class="eyebrow">L’équipe</span><h2>Qui s’occupera <em>de votre dossier.</em></h2></div>
       <a class="textlink rv" href="le-cabinet.html">Rencontrer l’équipe →</a>
     </div>
     {team_cards(short=True)}
@@ -488,40 +532,18 @@ def build_index():
 </section>
 
 <section class="section alt">
-  <div class="wrap cols-2">
-    <div class="rv">
-      <span class="eyebrow">Honoraires</span>
-      <h2 style="font-size:clamp(2.1rem,4.4vw,3.2rem);font-weight:500">Des honoraires annoncés avant d’agir.</h2>
-      <p class="lead" style="margin-top:1.1rem">Pas de mauvaise surprise : chaque dossier fait l’objet d’une convention écrite qui précise la mission et le mode de calcul des honoraires.</p>
-      <ul class="checks" style="margin:1.6rem 0 2rem">
-        <li>Convention d’honoraires remise avant le début de la mission</li>
-        <li>Forfait, taux horaire ou formule mixte selon le dossier</li>
-        <li>Aide juridictionnelle et protection juridique étudiées avec vous</li>
-      </ul>
-      <a class="btn" href="honoraires.html"><span>Comprendre nos honoraires</span><span class="arr" aria-hidden="true">→</span></a>
-    </div>
-    <div class="price rv" style="--d:.12s">
-      <div class="price-row"><div><strong>Premier rendez-vous</strong><br><span>45 minutes, au cabinet ou en visioconférence</span></div><span></span><b>90 €</b></div>
-      <div class="price-row"><div><strong>Consultation de suivi</strong><br><span>30 minutes</span></div><span></span><b>60 €</b></div>
-      <div class="price-row"><div><strong>Dossier contentieux</strong><br><span>Sur devis, après étude du dossier</span></div><span></span><b>Devis</b></div>
-    </div>
-  </div>
-  <div class="wrap"><p class="note">Montants indicatifs, TTC — cabinet fictif, site de démonstration.</p></div>
-</section>
-
-<section class="section">
   <div class="wrap">
     <div class="split">
-      <div class="head rv"><span class="eyebrow">Actualités</span><h2>Comprendre vos droits.</h2></div>
+      <div class="head rv"><span class="eyebrow">Actualités</span><h2>Comprendre <em>vos droits.</em></h2></div>
       <a class="textlink rv" href="actualites.html">Toutes les actualités →</a>
     </div>
     {post_cards(ARTICLES)}
   </div>
 </section>
 
-{cta_band()}'''
+{cta_band('Parlons de votre situation.', 'Un premier rendez-vous sous 48 h, au cabinet ou en visioconférence. En garde à vue, appelez directement.')}'''
     page('index.html', f'{FIRM} — Avocats à Mont-de-Marsan (site de démonstration)',
-         'Site de démonstration : cabinet d’avocats fictif en droit de la famille, du travail, pénal, immobilier et des affaires.', '', body, extra)
+         'Site de démonstration : cabinet d’avocats fictif à Mont-de-Marsan. Premier rendez-vous sous 48 h, honoraires annoncés avant d’agir.', '', body, extra)
 
 
 def build_cabinet():
@@ -804,9 +826,12 @@ def main():
     css = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read()
     open(os.path.join(OUT, 'style.css'), 'w', encoding='utf-8').write(fonts + '\n' + css)
     shutil.copy(os.path.join(HERE, 'app.js'), os.path.join(OUT, 'app.js'))
+    fd = os.path.join(OUT, 'assets', 'fonts')
+    shutil.rmtree(fd, ignore_errors=True)
+    shutil.copytree(os.path.join(HERE, 'fonts'), fd)
     open(os.path.join(OUT, 'favicon.svg'), 'w').write(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0f1b2d"/><circle cx="32" cy="32" r="26" fill="none" stroke="#d4b27a" stroke-width="1.5"/>'
-        '<text x="32" y="41" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-weight="700" fill="#d4b27a">LB</text></svg>')
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#6b1526"/>'
+        '<text x="32" y="50" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="52" fill="#e3b23c">&amp;</text></svg>')
     build_index()
     build_cabinet()
     build_domaines()

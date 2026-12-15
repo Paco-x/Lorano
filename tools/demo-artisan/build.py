@@ -45,47 +45,19 @@ def icon(name, size=46, cls='ico'):
             % (cls, size, size, ICONS[name]))
 
 
-BRAND_SVG = ('<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3C11.500 9 7 13.500 7 19a9 9 0 0 0 18 0C25 13.500 20.500 9 16 3z" fill="#fffdf9"/>'
-             '<path d="M16 28a5 5 0 0 1-5-5c0-3 3-4.500 5-8 2 3.500 5 5 5 8a5 5 0 0 1-5 5z" fill="#d65a22"/></svg>')
+BRAND_SVG = ('<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3C11.500 9 7 13.500 7 19a9 9 0 0 0 18 0C25 13.500 20.500 9 16 3z" fill="#14110f"/>'
+             '<path d="M16 28a5 5 0 0 1-5-5c0-3 3-4.500 5-8 2 3.500 5 5 5 8a5 5 0 0 1-5 5z" fill="#e5432b"/></svg>')
 
-HERO_ART = '''<svg viewBox="0 0 420 430" fill="none" role="img" aria-label="Schéma de tuyauterie en cuivre avec manomètre, goutte d’eau et flamme">
-  <g stroke-linecap="round" stroke-linejoin="round">
-    <path class="draw" pathLength="1" d="M30 80H190a28 28 0 0 1 28 28V250a28 28 0 0 0 28 28H390" stroke="#d65a22" stroke-width="14"/>
-    <path class="draw d2" pathLength="1" d="M30 80H190a28 28 0 0 1 28 28V250a28 28 0 0 0 28 28H390" stroke="#f3a47a" stroke-width="3" transform="translate(0 -3)" opacity=".7"/>
-    <path class="draw d2" pathLength="1" d="M30 360H130a24 24 0 0 0 24-24V210" stroke="#5aa9c8" stroke-width="10"/>
-    <path class="draw d3" pathLength="1" d="M154 210V150a24 24 0 0 1 24-24H218" stroke="#5aa9c8" stroke-width="10"/>
-  </g>
-  <g class="pop">
-    <rect x="164" y="64" width="26" height="32" rx="4" fill="#0d2535" stroke="#d65a22" stroke-width="4"/>
-    <rect x="203" y="226" width="30" height="24" rx="4" fill="#0d2535" stroke="#d65a22" stroke-width="4"/>
-    <circle cx="154" cy="210" r="11" fill="#0d2535" stroke="#5aa9c8" stroke-width="4"/>
-  </g>
-  <g class="pop" style="animation-delay:1.9s">
-    <circle cx="96" cy="196" r="46" fill="#10324a" stroke="#d65a22" stroke-width="5"/>
-    <circle cx="96" cy="196" r="36" fill="none" stroke="#2c566f" stroke-width="2" stroke-dasharray="3 6"/>
-    <path d="M70 214a36 36 0 0 1 52-2" stroke="#4cc38a" stroke-width="5" stroke-linecap="round"/>
-    <g class="needle"><path d="M96 196L96 166" stroke="#fffdf9" stroke-width="4" stroke-linecap="round"/></g>
-    <circle cx="96" cy="196" r="5" fill="#d65a22"/>
-  </g>
-  <g class="pop" style="animation-delay:2.1s">
-    <path d="M30 40c-8 11-14 17-14 27a14 14 0 0 0 28 0c0-10-6-16-14-27z" fill="#5aa9c8"/>
-    <path d="M24 70a7 7 0 0 0 7 7" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-  </g>
-  <g class="pop" style="animation-delay:2.3s">
-    <path d="M384 214c4 11 14 17 14 30a16 16 0 0 1-32 0c0-6 3-10 6-14 1 5 4 8 6 9 2-8 0-16 6-25z" fill="#ff7a3d"/>
-    <path d="M382 270a8 8 0 0 1-8-8c0-5 5-8 8-12 3 4 8 7 8 12a8 8 0 0 1-8 8z" fill="#ffd2b0"/>
-  </g>
-  <g class="pop" style="animation-delay:2.4s"><circle cx="30" cy="360" r="8" fill="#5aa9c8"/><circle cx="390" cy="278" r="8" fill="#d65a22"/></g>
-</svg>'''
+
 
 MAP_ART = '''<svg class="mapart" viewBox="0 0 420 420" fill="none" role="img" aria-label="Zone d’intervention autour de Dax : 15 km et 30 km">
-  <circle cx="210" cy="210" r="190" fill="rgba(214,90,34,.07)" stroke="#d65a22" stroke-width="2" stroke-dasharray="6 8"/>
-  <circle cx="210" cy="210" r="105" fill="rgba(214,90,34,.13)" stroke="#d65a22" stroke-width="2"/>
-  <g stroke="#e4dccb" stroke-width="1.500"><path d="M20 210h380M210 20v380M76 76l268 268M344 76 76 344"/></g>
-  <circle cx="210" cy="210" r="12" fill="#d65a22"/><circle cx="210" cy="210" r="22" fill="none" stroke="#d65a22" stroke-width="2"/>
-  <g fill="#0d2535"><circle cx="262" cy="176" r="5"/><circle cx="168" cy="250" r="5"/><circle cx="300" cy="258" r="5"/><circle cx="130" cy="150" r="5"/><circle cx="236" cy="286" r="5"/><circle cx="96" cy="262" r="5"/><circle cx="322" cy="128" r="5"/><circle cx="190" cy="108" r="5"/></g>
-  <g font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="22" fill="#0d2535" text-anchor="middle">
-    <text x="210" y="252">DAX</text><text x="248" y="338" fill="#b4460e" font-size="18">15 km</text><text x="318" y="356" fill="#b4460e" font-size="18">30 km</text>
+  <circle cx="210" cy="210" r="190" fill="rgba(27,95,209,.08)" stroke="#1b5fd1" stroke-width="3" stroke-dasharray="8 9"/>
+  <circle cx="210" cy="210" r="105" fill="rgba(255,194,26,.55)" stroke="#14110f" stroke-width="3"/>
+  <g stroke="rgba(20,17,15,.14)" stroke-width="1.500"><path d="M20 210h380M210 20v380M76 76l268 268M344 76 76 344"/></g>
+  <circle cx="210" cy="210" r="13" fill="#e5432b" stroke="#14110f" stroke-width="3"/>
+  <g fill="#14110f"><circle cx="262" cy="176" r="5"/><circle cx="168" cy="250" r="5"/><circle cx="300" cy="258" r="5"/><circle cx="130" cy="150" r="5"/><circle cx="236" cy="286" r="5"/><circle cx="96" cy="262" r="5"/><circle cx="322" cy="128" r="5"/><circle cx="190" cy="108" r="5"/></g>
+  <g font-family="'Jost',sans-serif" font-weight="800" font-size="24" fill="#14110f" text-anchor="middle">
+    <text x="210" y="256">DAX</text><text x="252" y="340" fill="#1b5fd1" font-size="19">15 KM</text><text x="322" y="358" fill="#1b5fd1" font-size="19">30 KM</text>
   </g>
 </svg>'''
 
@@ -337,12 +309,12 @@ def head(title, desc, extra=''):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d2535">
+  <meta name="theme-color" content="#ffc21a">
   <meta name="robots" content="noindex, nofollow">
   <title>{title.replace('&', '&amp;')}</title>
   <meta name="description" content="{esc_attr(desc)}">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/barlow-condensed-normal-700-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jost-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">{extra}
 </head>
 <body>
@@ -425,8 +397,8 @@ def footer():
   </div>
 </footer>
 <nav class="mbar" aria-label="Contact rapide">
-  <a href="tel:{PHONE_HREF}">Appeler</a>
-  <a class="p" href="devis.html">Devis gratuit</a>
+  <a class="p" href="tel:{PHONE_HREF}">Appeler</a>
+  <a href="devis.html">Devis gratuit</a>
 </nav>
 <script src="app.js" defer></script>
 </body>
@@ -472,18 +444,19 @@ def scards(delay_step=0.07, extra_card=True):
     out = []
     for i, s in enumerate(SERVICES):
         tag = f'<span class="tag">{s["tag"]}</span>' if s['tag'] else ''
-        out.append(f'''<a class="scard rv" style="--d:{i * delay_step:.2f}s" href="{s['slug']}.html">
+        fire = ' fire' if s['icon'] in ('flamme', 'pac') else ''
+        out.append(f'''<a class="scard rv{fire}" style="--d:{i * delay_step:.2f}s" href="{s['slug']}.html">
   {tag}{icon(s['icon'])}
   <h3>{s['name']}</h3>
   <p>{s['short']}</p>
   <span class="go">Voir le détail →</span>
 </a>''')
     if extra_card:
-        out.append(f'''<a class="scard rv" style="--d:{len(SERVICES) * delay_step:.2f}s;background:var(--ink);color:#fff;border-color:var(--ink)" href="devis.html">
+        out.append(f'''<a class="scard cta rv" style="--d:{len(SERVICES) * delay_step:.2f}s" href="devis.html">
   <span class="tag">2 minutes</span>{icon('doc')}
-  <h3 style="color:#fff">Devis en ligne</h3>
-  <p style="color:#b9c9d3">Répondez à quatre questions et recevez une première estimation, puis un rappel sous 24 h.</p>
-  <span class="go" style="color:#ff9d70">Demander mon devis →</span>
+  <h3>Devis en ligne</h3>
+  <p>Répondez à quatre questions et recevez une première estimation, puis un rappel sous 24 h.</p>
+  <span class="go">Demander mon devis →</span>
 </a>''')
     return '<div class="services">' + ''.join(out) + '</div>'
 
@@ -523,6 +496,22 @@ def price_html(rows):
 
 
 # ---------- Pages ----------
+HOME_FAQ = [
+    ('Le prix est-il annoncé avant l’intervention ?', 'Oui. Pour un dépannage, le prix vous est annoncé au téléphone avant que nous nous déplacions. Pour des travaux, vous recevez un devis écrit et gratuit. Rien n’est facturé sans votre accord.'),
+    ('En combien de temps intervenez-vous ?', 'Pour une urgence, en général dans la journée dans un rayon de 15 km autour de Dax. Pour un projet (chaudière, pompe à chaleur, salle de bain), nous venons faire la visite sous quelques jours et vous recevez votre devis sous 24 h.'),
+    ('Le déplacement est-il payant ?', 'Pour un dépannage, le déplacement et la première demi-heure sont facturés à partir de 89 €, annoncés avant de venir. Pour un devis de travaux, la visite est gratuite.'),
+    ('Êtes-vous assurés et qualifiés ?', 'Oui : garantie décennale, assurance responsabilité civile professionnelle et qualification RGE, indispensable pour la plupart des aides. (Exemples pour cette démonstration.)'),
+    ('Pouvez-vous m’aider pour les aides financières ?', 'Oui. Nous vérifions votre éligibilité au moment du devis et nous vous aidons à monter le dossier. Attention : la demande doit en général être faite avant le début des travaux.'),
+]
+
+SOS = [
+    ('depannage', 'goutte', 'Fuite d’eau', 'Dépannage urgent', ''),
+    ('depannage', 'flamme', 'Plus de chauffage', 'Chaudière en panne', ' fire'),
+    ('depannage', 'goutte', 'Plus d’eau chaude', 'Chauffe-eau, ballon', ''),
+    ('pac', 'maison', 'J’ai un projet', 'Chaudière, PAC, salle de bain', ''),
+]
+
+
 def build_index():
     ld = {
         '@context': 'https://schema.org', '@type': 'Plumber', 'name': FIRM,
@@ -531,30 +520,32 @@ def build_index():
         'telephone': PHONE_HREF, 'areaServed': 'Dax et sud des Landes',
     }
     extra = '\n  <script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'
+    sos = ''.join(f'<a class="{c.strip()}" href="devis.html?type={t}">{icon(i, 34)}<span>{lab}<small>{sub}</small></span></a>' for t, i, lab, sub, c in SOS)
     body = f'''<section class="hero">
   <div class="wrap hero-grid">
     <div class="stagger">
       <span class="eyebrow">Plombier-chauffagiste · Dax &amp; Landes</span>
-      <h1>Une panne ? Un projet ? <em>On s’en occupe.</em></h1>
-      <p class="lead">Dépannage plomberie, chaudières, pompes à chaleur et salles de bain. Un prix annoncé avant d’intervenir, un chantier propre, un seul interlocuteur.</p>
+      <h1>Fuite ? Plus de chauffage ? <span class="hl">On vient vite.</span></h1>
+      <p class="lead">Dufau dépanne et rénove depuis 2004 autour de Dax : plomberie, chaudières, pompes à chaleur, salles de bain. Le prix vous est annoncé avant que l’on touche à quoi que ce soit.</p>
       <div class="hero-cta">
-        <a class="btn" href="devis.html"><span>Demander mon devis gratuit</span><span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn light" href="tel:{PHONE_HREF}">Appeler le {PHONE}</a>
+        <a class="btn dark" href="tel:{PHONE_HREF}"><span>Appeler le {PHONE}</span></a>
+        <a class="btn light" href="devis.html"><span>Devis en 2 min</span><span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <ul class="assure"><li>Urgences 7 j/7</li><li>Devis gratuit sous 24 h</li><li>Entreprise qualifiée RGE</li></ul>
+      <ul class="assure"><li>Prix annoncé avant d’intervenir</li><li>Urgences 7 j/7</li><li>Devis gratuit sous 24 h</li><li>Entreprise qualifiée RGE</li></ul>
     </div>
-    <div class="hero-art">
-      {HERO_ART}
-      <div class="hero-badge"><strong>Urgence fuite ?</strong>Appelez-nous : conseils immédiats et intervention rapide.</div>
-    </div>
+    <aside class="sos" aria-labelledby="sos-title">
+      <h2 id="sos-title">Que se passe-t-il chez vous&nbsp;?</h2>
+      <div class="sos-grid">{sos}</div>
+      <a class="sos-call" href="tel:{PHONE_HREF}"><span>Urgence ?<br>Appelez-nous</span><b>{PHONE}</b></a>
+    </aside>
   </div>
 </section>
-<section class="facts" aria-label="L’entreprise en chiffres">
+<section class="trust" aria-label="L’entreprise en chiffres">
   <div class="wrap"><ul>
-    <li><strong><span data-count="22">22</span></strong><span>ans d’expérience</span></li>
-    <li><strong><span data-count="1800" data-suffix="+">1&nbsp;800+</span></strong><span>interventions par an</span></li>
-    <li><strong><span data-count="24" data-suffix=" h">24 h</span></strong><span>pour recevoir votre devis</span></li>
-    <li><strong>7 j/7</strong><span>dépannage d’urgence</span></li>
+    <li><strong><span data-count="22">22</span></strong>ans d’expérience à Dax</li>
+    <li><strong><span data-count="1800" data-suffix="+">1&nbsp;800+</span></strong>interventions par an</li>
+    <li><strong>7 j/7</strong>dépannage d’urgence</li>
+    <li><strong><span data-count="24" data-suffix=" h">24 h</span></strong>pour recevoir votre devis</li>
   </ul></div>
 </section>
 
@@ -571,9 +562,8 @@ def build_index():
 <section class="urgence">
   <div class="wrap urgence-in">
     <div class="rv">
-      <span class="eyebrow">Urgence plomberie</span>
-      <h2 style="margin-top:.9rem;font-size:clamp(2.2rem,5vw,3.6rem)">Fuite, panne de chauffage, plus d’eau chaude ?</h2>
-      <p>Appelez-nous directement. Nous vous guidons au téléphone pour limiter les dégâts, puis nous intervenons dans les meilleurs délais, y compris le week-end.</p>
+      <h2>Fuite, panne de chauffage, plus d’eau chaude ?</h2>
+      <p>Appelez-nous directement. Nous vous guidons au téléphone pour limiter les dégâts, vous annonçons le prix, puis nous venons, y compris le week-end.</p>
     </div>
     <div class="rv" style="--d:.12s">
       <a class="bigtel" href="tel:{PHONE_HREF}"><small>Appel direct 7 j/7</small>{PHONE}</a>
@@ -586,14 +576,26 @@ def build_index():
     <div class="head rv"><span class="eyebrow">Comment ça se passe</span><h2>Simple, du premier appel à la facture.</h2></div>
     <ol class="steps">
       <li class="rv"><span class="n">1</span><h3>Vous nous contactez</h3><p>Par téléphone ou avec le devis en ligne, en deux minutes.</p></li>
-      <li class="rv" style="--d:.1s"><span class="n">2</span><h3>Diagnostic et devis</h3><p>Un devis écrit, gratuit, détaillé, avec le prix final annoncé.</p></li>
-      <li class="rv" style="--d:.2s"><span class="n">3</span><h3>Intervention soignée</h3><p>Un chantier propre, protégé, mené par un technicien qualifié.</p></li>
-      <li class="rv" style="--d:.3s"><span class="n">4</span><h3>Suivi et garantie</h3><p>Facture détaillée, attestation, garanties et rappel d’entretien.</p></li>
+      <li class="rv" style="--d:.1s"><span class="n">2</span><h3>Prix annoncé</h3><p>Au téléphone pour un dépannage, par devis écrit gratuit pour des travaux.</p></li>
+      <li class="rv" style="--d:.2s"><span class="n">3</span><h3>Intervention soignée</h3><p>Un technicien qualifié, un chantier propre et protégé.</p></li>
+      <li class="rv" style="--d:.3s"><span class="n">4</span><h3>Facture et garantie</h3><p>Facture détaillée, attestation, garanties et rappel d’entretien.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="section alt">
+  <div class="wrap cols-2">
+    <div class="rv">
+      <span class="eyebrow">Combien ça coûte</span>
+      <h2>Des prix <span class="hl">affichés.</span></h2>
+      <p class="lead" style="margin:1.1rem 0 1.6rem">Voici nos tarifs de départ. Le prix exact est confirmé avant de commencer : par téléphone ou par devis écrit gratuit.</p>
+      <a class="btn" href="devis.html"><span>Calculer mon estimation</span><span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="rv" style="--d:.12s">{price_html([SERVICES[0]['prices'][0], SERVICES[0]['prices'][2], SERVICES[1]['prices'][0], SERVICES[3]['prices'][0], SERVICES[2]['prices'][0], SERVICES[4]['prices'][0]])}<p class="note">Prix indicatifs TTC, fictifs (démonstration), avant déduction d’éventuelles aides.</p></div>
+  </div>
+</section>
+
+<section class="section">
   <div class="wrap">
     <div class="split">
       <div class="head rv"><span class="eyebrow">Réalisations</span><h2>Des chantiers soignés, près de chez vous.</h2></div>
@@ -604,7 +606,7 @@ def build_index():
   </div>
 </section>
 
-<section class="section">
+<section class="section alt">
   <div class="wrap">
     <div class="head rv"><span class="eyebrow">Avis clients</span><h2>Ce que disent nos clients.</h2></div>
     {reviews_html()}
@@ -612,28 +614,28 @@ def build_index():
   </div>
 </section>
 
-<section class="section dark">
+<section class="section blue">
   <div class="wrap cols-2">
     <div class="rv">
       <span class="eyebrow">Zone d’intervention</span>
       <h2 style="margin:.9rem 0 1rem">Autour de Dax, dans un rayon de 30&nbsp;km.</h2>
-      <p style="color:#b9c9d3;margin-bottom:1.4rem;max-width:52ch">Nous intervenons à Dax et dans toutes les communes alentour. Les urgences sont traitées en priorité dans les 15 premiers kilomètres.</p>
-      <ul class="chips dk" style="margin-bottom:1.8rem">{''.join(f'<li>{c}</li>' for c in COMMUNES[:9])}<li>et d’autres…</li></ul>
+      <p style="margin-bottom:1.4rem;max-width:52ch;color:#e6eeff">Nous intervenons à Dax et dans toutes les communes alentour. Les urgences sont traitées en priorité dans les 15 premiers kilomètres.</p>
+      <ul class="chips" style="margin-bottom:1.8rem">{''.join(f'<li>{c}</li>' for c in COMMUNES[:9])}<li>et d’autres…</li></ul>
       <a class="btn" href="zone-intervention.html"><span>Voir toutes les communes</span><span class="arr" aria-hidden="true">→</span></a>
     </div>
-    <div class="rv" style="--d:.12s;background:var(--cream);border-radius:20px;padding:1.2rem">{MAP_ART}</div>
+    <div class="rv" style="--d:.12s;background:var(--cream);border:var(--bd);border-radius:22px;padding:1.2rem;box-shadow:0 8px 0 var(--ink)">{MAP_ART}</div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap cols-2">
     <div class="rv">
-      <span class="eyebrow">Aides et financement</span>
-      <h2 style="margin:.9rem 0 1rem">Des travaux, et des aides pour les financer.</h2>
-      <p class="lead">MaPrimeRénov’, primes énergie, éco-prêt, TVA réduite : nous vous aidons à identifier ce à quoi vous avez droit et nous montons le dossier avec vous.</p>
-      <div style="margin-top:1.8rem"><a class="btn dark" href="aides-financement.html"><span>Découvrir les aides</span><span class="arr" aria-hidden="true">→</span></a></div>
+      <span class="eyebrow">Vos questions</span>
+      <h2>Ce que l’on nous demande avant d’appeler.</h2>
+      <p class="lead" style="margin-top:1.1rem">Prix, délais, déplacement, garanties : les réponses aux hésitations les plus fréquentes.</p>
+      <p style="margin-top:1.6rem"><a class="textlink" href="aides-financement.html">Voir aussi les aides financières →</a></p>
     </div>
-    <div class="rv" style="--d:.12s">{price_html(SERVICES[2]['prices'][:1] + SERVICES[1]['prices'][:1] + SERVICES[3]['prices'][:1])}<p class="note">Prix indicatifs TTC, fictifs, avant déduction d’éventuelles aides.</p></div>
+    <div class="rv" style="--d:.12s">{faq_html(HOME_FAQ)}</div>
   </div>
 </section>
 
@@ -647,7 +649,7 @@ def build_index():
   </div>
 </section>
 
-{cta_band()}'''
+{cta_band('Un devis gratuit, sans engagement.', 'Décrivez votre besoin en deux minutes : nous vous répondons sous 24 h, et tout de suite si c’est urgent.')}'''
     page('index.html', f'{FIRM} — Plombier-chauffagiste à Dax (site de démonstration)',
          'Site de démonstration : entreprise fictive de plomberie, chauffage, pompes à chaleur et salles de bain à Dax et dans les Landes.', '', body, extra)
 
@@ -1062,10 +1064,13 @@ def main():
     css = open(os.path.join(HERE, 'style.css'), encoding='utf-8').read()
     open(os.path.join(OUT, 'style.css'), 'w', encoding='utf-8').write(fonts + '\n' + css)
     shutil.copy(os.path.join(HERE, 'app.js'), os.path.join(OUT, 'app.js'))
+    fd = os.path.join(OUT, 'assets', 'fonts')
+    shutil.rmtree(fd, ignore_errors=True)
+    shutil.copytree(os.path.join(HERE, 'fonts'), fd)
     open(os.path.join(OUT, 'favicon.svg'), 'w').write(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0d2535"/>'
-        '<path d="M32 8C23 19 14 27 14 38a18 18 0 0 0 36 0C50 27 41 19 32 8z" fill="#fffdf9"/>'
-        '<path d="M32 56a10 10 0 0 1-10-10c0-6 6-9 10-16 4 7 10 10 10 16a10 10 0 0 1-10 10z" fill="#d65a22"/></svg>')
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#ffc21a"/>'
+        '<path d="M32 8C23 19 14 27 14 38a18 18 0 0 0 36 0C50 27 41 19 32 8z" fill="#14110f"/>'
+        '<path d="M32 56a10 10 0 0 1-10-10c0-6 6-9 10-16 4 7 10 10 10 16a10 10 0 0 1-10 10z" fill="#e5432b"/></svg>')
     build_index()
     build_services()
     for s in SERVICES:
