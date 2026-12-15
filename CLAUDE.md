@@ -12,6 +12,7 @@ Source : vidéo d'analyse de sites web (SEO / design / conversion) fournie par l
 2. **Logo / identité** : définir le logo (monogramme ou logotype SVG) avant la palette.
 3. **Palette** : 5 couleurs maximum, tirées du logo ET du métier (ex. fond clair, encre, couleur d'action, deux accents). Les rôles sont fixés : fond, texte, bouton principal, accent 1, accent 2. Chercher la palette sur coolors.co ; ne pas inventer un bleu marine générique par défaut.
 4. **Polices** : uniquement parmi les 6 familles suivantes, les autres sont oubliées : **Helvetica, Bodoni, Garamond, Century Expanded, Futura, Times New Roman**. Maximum 2 familles par site (titres + texte). Équivalents libres auto-hébergés (CSP : pas de Google Fonts en direct) : Helvetica → Inter ; Bodoni → Bodoni Moda ; Garamond → EB Garamond ou Cormorant Garamond ; Futura → Jost ; Times New Roman → Tinos ; Century Expanded → pas d'équivalent libre exact, l'éviter.
+   - **Exception : le site Lorano lui-même** (`/`) garde Plus Jakarta Sans + Space Mono. Le propriétaire a testé Jost + Inter le 15/12/2026 et n'a pas aimé : ne pas y retoucher les polices. La règle des 6 familles vaut pour les démos et les sites clients.
 
 ### 1. Les 3 questions (ordre du regard) — à vérifier sur chaque page avant de livrer
 1. **Où l'œil tombe-t-il en premier ?** → doit être le titre + le bouton principal.
