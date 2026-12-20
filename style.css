@@ -1412,7 +1412,7 @@ body {
 .page-glow { background: radial-gradient(680px circle at var(--gx, 50%) var(--gy, 20%), rgba(127, 166, 214, 0.2), transparent 68%); }
 
 /* ---------- Hero : aurore, faisceau, lune et virgules, poussière, grain ---------- */
-.hero-aurora, .hero-sky, .hero-dust { position: absolute; pointer-events: none; }
+.hero-aurora, .hero-sky, .hero-dust, .hero-petals { position: absolute; pointer-events: none; }
 .hero-aurora { inset: 0; overflow: hidden; }
 .hero-aurora i { position: absolute; border-radius: 50%; will-change: transform; }
 .hero-aurora i:nth-child(1) { width: 70vmax; height: 70vmax; left: -24vmax; top: -34vmax; background: radial-gradient(circle, rgba(127, 166, 214, 0.28), transparent 62%); animation: drift1 26s ease-in-out infinite alternate; }
@@ -1424,21 +1424,14 @@ body {
 @keyframes drift3 { to { transform: translate3d(12vmax, -8vmax, 0) scale(1.25); } }
 @keyframes beam { 0%, 50% { transform: translateX(-160%) skewX(-14deg); } 100% { transform: translateX(480%) skewX(-14deg); } }
 
-/* Ciel du hero : une lune pâle et des virgules de chakra (celles du logo) qui tournent et dérivent seules,
-   suivent la souris (chacune à sa profondeur) et montent au défilement. Aucun filtre animé : seulement transform. */
+/* Ciel du hero : une lune pâle (flotte, suit la souris, monte au défilement). Les pétales-virgules du logo
+   emportés par le vent sont dessinés par fx.js dans le canvas .hero-petals. */
 .hero-sky { inset: 0; overflow: hidden; }
-.hero-sky i, .hero-sky .moon {
+.hero-sky .moon {
   position: absolute; left: var(--l); top: var(--tp);
   translate: calc(var(--hx, 0) * var(--d) * 1px) calc(var(--hy, 0) * var(--d) * 1px + var(--hs, 0) * var(--p) * -1px);
   will-change: transform;
 }
-.hero-sky i {
-  width: var(--sz); aspect-ratio: 84 / 71.74; opacity: var(--o, 0.9);
-  background: url(/assets/comma.svg) center / contain no-repeat;
-  transform-origin: 33.3% 45%; rotate: var(--r, 0deg);
-  animation: bob var(--bt) ease-in-out var(--bd, 0s) infinite alternate, wispSpin var(--st) linear var(--bd, 0s) infinite var(--dir, normal);
-}
-.hero-sky i.soft { background-image: url(/assets/comma-soft.svg); }
 .hero-sky .moon {
   width: var(--sz); aspect-ratio: 1; border-radius: 50%;
   background:
@@ -1450,19 +1443,9 @@ body {
   animation: bob 14s ease-in-out infinite alternate;
   --l: 76%; --tp: 9%; --sz: clamp(120px, 14vw, 200px); --d: 18; --p: 0.12; --bx: -10px; --by: 16px;
 }
-.hero-sky i:nth-of-type(1) { --l: 3%;  --tp: 58%; --sz: 170px; --d: 52; --p: 0.34; --o: 0.8;  --r: 20deg;  --st: 90s; --bx: 14px;  --by: -30px; --bt: 9s; }
-.hero-sky i:nth-of-type(2) { --l: 9%;  --tp: 11%; --sz: 100px; --d: 36; --p: 0.2;  --o: 0.95; --r: 200deg; --st: 70s; --dir: reverse; --bx: -12px; --by: 22px; --bt: 11s; --bd: -4s; }
-.hero-sky i:nth-of-type(3) { --l: 21%; --tp: 33%; --sz: 50px;  --d: 24; --p: 0.12; --o: 0.85; --r: 110deg; --st: 48s; --bx: 10px;  --by: 18px;  --bt: 7.5s; --bd: -2s; }
-.hero-sky i:nth-of-type(4) { --l: 87%; --tp: 50%; --sz: 150px; --d: 48; --p: 0.3;  --o: 0.75; --r: 300deg; --st: 80s; --dir: reverse; --bx: -14px; --by: -28px; --bt: 10s; --bd: -6s; }
-.hero-sky i:nth-of-type(5) { --l: 76%; --tp: 72%; --sz: 88px;  --d: 34; --p: 0.2;  --o: 0.95; --r: 60deg;  --st: 64s; --bx: 12px;  --by: -22px; --bt: 8.5s; --bd: -1s; }
-.hero-sky i:nth-of-type(6) { --l: 58%; --tp: 84%; --sz: 40px;  --d: 14; --p: 0.08; --o: 0.8;  --r: 250deg; --st: 40s; --dir: reverse; --bx: -8px; --by: -14px; --bt: 6.5s; --bd: -3s; }
-.hero-sky i:nth-of-type(7) { --l: 36%; --tp: 6%;  --sz: 30px;  --d: 18; --p: 0.06; --o: 0.8;  --r: 150deg; --st: 36s; --bx: 8px;   --by: 12px;  --bt: 7s;   --bd: -5s; }
-.hero-sky i:nth-of-type(8) { --l: 15%; --tp: 84%; --sz: 64px;  --d: 28; --p: 0.16; --o: 0.7;  --r: 330deg; --st: 58s; --bx: -10px; --by: -18px; --bt: 9.5s; --bd: -2s; }
-.hero-sky i:nth-of-type(9) { --l: 91%; --tp: 13%; --sz: 44px;  --d: 20; --p: 0.1;  --o: 0.9;  --r: 80deg;  --st: 44s; --dir: reverse; --bx: 6px; --by: 16px; --bt: 8s; --bd: -7s; }
 @keyframes bob { to { transform: translate3d(var(--bx), var(--by), 0); } }
-@keyframes wispSpin { from { rotate: var(--r, 0deg); } to { rotate: calc(var(--r, 0deg) + 360deg); } }
 
-.hero-dust { inset: 0; width: 100%; height: 100%; }
+.hero-dust, .hero-petals { inset: 0; width: 100%; height: 100%; }
 .hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -1580,18 +1563,12 @@ body {
   .hero-aurora b { display: none; }
   /* sur mobile : dans les marges, jamais derrière le texte */
   .hero-sky .moon { --l: 87%; --tp: 36%; --sz: 100px; }
-  .hero-sky i:nth-of-type(1) { --l: -8%; --tp: 35%; --sz: 104px; }
-  .hero-sky i:nth-of-type(2) { --l: 80%; --tp: 8%; --sz: 62px; }
-  .hero-sky i:nth-of-type(3) { --l: 3%; --tp: 8%; --sz: 36px; }
-  .hero-sky i:nth-of-type(4) { --l: 80%; --tp: 62%; --sz: 90px; }
-  .hero-sky i:nth-of-type(5), .hero-sky i:nth-of-type(6), .hero-sky i:nth-of-type(7), .hero-sky i:nth-of-type(8), .hero-sky i:nth-of-type(9) { display: none; }
-  .ring-section::after { bottom: 3.6rem; }
-}
+        }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-aurora i, .hero-aurora b, .hero-sky i, .hero-sky .moon, .hero-title, .hero-prompt::before,
+  .hero-aurora i, .hero-aurora b, .hero-sky .moon, .hero-title, .hero-prompt::before,
   .cta-box::before, .cta-box::after, .hero-horizon::before, .btn-lg, .studio-logo .logo-mark, .how li:not(:last-child)::after { animation: none !important; }
-  .hero-dust { display: none; }
+  .hero-dust, .hero-petals { display: none; }
   .offer-head.reveal-scroll, .faq-intro.reveal-scroll { filter: none; }
 }
 
