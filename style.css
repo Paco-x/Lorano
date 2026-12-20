@@ -1667,3 +1667,6 @@ body {
   .offer-list li { transition: none; }
   .offer-list li:hover { translate: none; }
 }
+
+/* Les taches de couleur du verre dépassent volontairement : on les coupe à la section */
+.services-strip, #faq { overflow-x: clip; }
