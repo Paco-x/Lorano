@@ -16,7 +16,7 @@
     }, { passive: true });
   }
 
-  // 2. Parallaxe du hero : l'emblème suit la souris et le scroll
+  // 2. Parallaxe du hero : les bulles de verre suivent la souris et le scroll
   const hero = document.getElementById('hero');
   if (hero) {
     let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, lastS = -1;
