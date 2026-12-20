@@ -4,26 +4,15 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+  # Empêche Cloudflare d'injecter ses scripts de mesure (bloqués par la CSP : ils ne font que des erreurs en console)
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
 
+# Les fichiers du dossier assets restent en cache 7 jours (on retire la règle générale ci-dessus)
 /assets/*
+  ! Cache-Control
   Cache-Control: public, max-age=604800
 
 /favicon.svg
+  ! Cache-Control
   Cache-Control: public, max-age=604800
-
-# Empêche Cloudflare d'injecter ses scripts de mesure (bloqués par la CSP, ils ne servent qu'à faire des erreurs en console)
-/
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-
-/index.html
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-
-/404.html
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-
-/mentions-legales.html
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
-
-/demos/*
-  Cache-Control: public, max-age=0, must-revalidate, no-transform
