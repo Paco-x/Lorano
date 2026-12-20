@@ -1,4 +1,4 @@
-/* Effets visuels (lumière, particules, parallaxe). Désactivés si « moins d'animations » est demandé. */
+/* Effets visuels (lumière, particules, pétales). Désactivés si « moins d'animations » est demandé. */
 (() => {
   'use strict';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,38 +16,9 @@
     }, { passive: true });
   }
 
-  // 2. Parallaxe du hero : la lune et les virgules suivent la souris et le scroll
   const hero = document.getElementById('hero');
-  if (hero) {
-    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, lastS = -1;
-    const step = () => {
-      raf = 0;
-      cx += (tx - cx) * 0.07;
-      cy += (ty - cy) * 0.07;
-      hero.style.setProperty('--hx', cx.toFixed(3));
-      hero.style.setProperty('--hy', cy.toFixed(3));
-      if (Math.abs(tx - cx) > 0.003 || Math.abs(ty - cy) > 0.003) raf = requestAnimationFrame(step);
-    };
-    if (fine) {
-      window.addEventListener('pointermove', (e) => {
-        tx = (e.clientX / window.innerWidth - 0.5) * 2;
-        ty = (e.clientY / window.innerHeight - 0.5) * 2;
-        if (!raf) raf = requestAnimationFrame(step);
-      }, { passive: true });
-    }
-    let sTick = false;
-    window.addEventListener('scroll', () => {
-      if (sTick) return;
-      sTick = true;
-      requestAnimationFrame(() => {
-        sTick = false;
-        const y = Math.min(window.scrollY, 1400);
-        if (y !== lastS) { lastS = y; hero.style.setProperty('--hs', String(y)); }
-      });
-    }, { passive: true });
-  }
 
-  // 4. Pétales : la virgule du logo, emportée par le vent (rafales), qui fuit la souris et se soulève au défilement
+  // 2. Pétales : la virgule du logo, emportée par le vent (rafales), qui fuit la souris et se soulève au défilement
   /*COMMA*/ const COMMA = { d: "M63.97 48.46 L63.87 48.21 L63.62 48.30 L63.39 48.36 L63.16 48.39 L62.94 48.38 L62.74 48.35 L62.56 48.28 L62.39 48.19 L62.25 48.07 L62.13 47.92 L62.04 47.76 L61.97 47.57 L61.94 47.37 L61.93 47.16 L61.96 46.93 L62.02 46.69 L62.11 46.44 L62.23 46.19 L62.39 45.94 L62.59 45.69 L62.82 45.44 L63.08 45.20 L63.38 44.96 L63.71 44.73 L64.07 44.52 L64.47 44.32 L64.90 44.14 L65.36 43.98 L65.84 43.83 L66.36 43.71 L66.91 43.62 L67.48 43.55 L68.07 43.51 L68.69 43.50 L69.33 43.52 L69.99 43.57 L70.67 43.66 L71.37 43.78 L72.08 43.94 L72.81 44.14 L73.55 44.37 L74.29 44.64 L75.05 44.96 L75.81 45.32 L76.58 45.71 L77.34 46.15 L78.11 46.64 L78.88 47.16 L79.64 47.73 L80.40 48.35 L81.15 49.00 L81.89 49.70 L82.62 50.45 L83.33 51.24 L84.03 52.07 L84.71 52.94 L85.38 53.86 L86.02 54.82 L86.64 55.83 L87.23 56.87 L87.80 57.95 L88.35 59.08 L88.86 60.24 L89.34 61.44 L89.79 62.69 L90.22 63.96 L90.61 65.28 L90.97 66.63 L91.31 68.01 L91.69 69.44 L91.69 69.44 L92.12 68.02 L92.43 66.59 L92.67 65.15 L92.84 63.71 L92.95 62.27 L93.01 60.84 L93.01 59.41 L92.97 57.99 L92.87 56.58 L92.72 55.18 L92.52 53.79 L92.27 52.42 L91.98 51.06 L91.64 49.72 L91.25 48.40 L90.82 47.10 L90.34 45.82 L89.83 44.56 L89.26 43.33 L88.66 42.12 L88.02 40.94 L87.33 39.79 L86.61 38.67 L85.85 37.59 L85.06 36.53 L84.23 35.51 L83.37 34.52 L82.47 33.57 L81.54 32.65 L80.58 31.78 L79.59 30.94 L78.57 30.14 L77.53 29.39 L76.46 28.67 L75.37 28.01 L74.25 27.38 L73.11 26.80 L71.96 26.27 L70.78 25.79 L69.59 25.35 L68.38 24.96 L67.16 24.63 L65.92 24.34 L64.68 24.11 L63.43 23.92 L62.17 23.80 L60.90 23.72 L59.64 23.70 L58.37 23.74 L57.10 23.83 L55.83 23.98 L54.57 24.19 L53.32 24.45 L52.08 24.77 L50.85 25.16 L49.64 25.60 L48.44 26.10 L47.26 26.66 L46.11 27.28 L44.98 27.96 L43.88 28.70 L42.82 29.50 L41.79 30.36 L40.80 31.27 L39.85 32.25 L38.95 33.27 L38.10 34.36 L37.31 35.49 L36.57 36.68 L36.03 37.54 Z", x0: 22.00, y0: 10.70, w: 84.01, h: 71.74, hx: 50.00, hy: 43.00, hw: 15.0, gx: 91.69, gy: 69.44 }; /*FIN COMMA*/
   const pc = document.getElementById('heroPetals');
   if (pc && pc.getContext && hero && window.Path2D) {
