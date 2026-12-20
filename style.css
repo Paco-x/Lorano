@@ -322,24 +322,8 @@ a {
   pointer-events: none;
 }
 
-.hero-mark {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  width: min(120vw, 980px);
-  height: auto;
-  translate: -50% -50%;
-  opacity: 0.06;
-  pointer-events: none;
-  animation: markSpin 140s linear infinite;
-}
-
 @keyframes markSpin {
   to { rotate: 360deg; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-mark { animation: none; }
 }
 
 .hero-noise {
@@ -1410,3 +1394,180 @@ html.scroll-locked body { overflow: hidden; }
 .pm-meta { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0 0 .85rem; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .04em; }
 .pm-body .pm-tag { background: none; padding: 0; border-radius: 0; color: var(--accent); font-size: .7rem; }
 .pm-body .pm-loc { color: var(--muted); font-size: .7rem; }
+
+
+/* ===================================================================
+   EFFETS bleu & blanc : profondeur, lumière, mouvement
+   Tout s'éteint si le visiteur a demandé moins d'animations.
+   =================================================================== */
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes spinA { to { --a: 360deg; } }
+
+::selection { background: var(--accent); color: var(--bg); }
+html { scrollbar-color: var(--surface-2) var(--bg); }
+
+/* Nuances de bleu sur toute la page (pas seulement le hero) */
+body {
+  background:
+    radial-gradient(1100px 720px at 94% 24%, rgba(18, 48, 94, 0.55), transparent 62%),
+    radial-gradient(900px 640px at 2% 54%, rgba(18, 48, 94, 0.42), transparent 62%),
+    radial-gradient(1000px 700px at 80% 88%, rgba(18, 48, 94, 0.5), transparent 62%),
+    var(--bg);
+}
+.page-glow { background: radial-gradient(680px circle at var(--gx, 50%) var(--gy, 20%), rgba(127, 166, 214, 0.2), transparent 68%); }
+
+/* ---------- Hero : aurore, faisceau, emblème, poussière, grain ---------- */
+.hero-aurora, .hero-emblem, .hero-dust { position: absolute; pointer-events: none; }
+.hero-aurora { inset: 0; overflow: hidden; }
+.hero-aurora i { position: absolute; border-radius: 50%; will-change: transform; }
+.hero-aurora i:nth-child(1) { width: 70vmax; height: 70vmax; left: -24vmax; top: -34vmax; background: radial-gradient(circle, rgba(127, 166, 214, 0.28), transparent 62%); animation: drift1 26s ease-in-out infinite alternate; }
+.hero-aurora i:nth-child(2) { width: 62vmax; height: 62vmax; right: -26vmax; top: 4vmax; background: radial-gradient(circle, rgba(18, 48, 94, 0.95), transparent 64%); animation: drift2 32s ease-in-out infinite alternate; }
+.hero-aurora i:nth-child(3) { width: 48vmax; height: 48vmax; left: 16vmax; bottom: -30vmax; background: radial-gradient(circle, rgba(234, 241, 249, 0.2), transparent 60%); animation: drift3 22s ease-in-out infinite alternate; }
+.hero-aurora b { position: absolute; top: -20%; bottom: -20%; left: 0; width: 34%; background: linear-gradient(100deg, transparent, rgba(234, 241, 249, 0.08) 50%, transparent); transform: translateX(-160%) skewX(-14deg); animation: beam 12s ease-in-out 1.5s infinite; }
+@keyframes drift1 { to { transform: translate3d(16vmax, 12vmax, 0) scale(1.18); } }
+@keyframes drift2 { to { transform: translate3d(-14vmax, 10vmax, 0) scale(0.9); } }
+@keyframes drift3 { to { transform: translate3d(12vmax, -8vmax, 0) scale(1.25); } }
+@keyframes beam { 0%, 50% { transform: translateX(-160%) skewX(-14deg); } 100% { transform: translateX(480%) skewX(-14deg); } }
+
+.hero-emblem {
+  left: 50%; top: 46%;
+  --er: min(59vw, 470px);
+  width: min(118vw, 940px); aspect-ratio: 1;
+  translate: -50% -50%;
+  transform: translate3d(calc(var(--hx, 0) * 22px), calc(var(--hy, 0) * 16px + var(--hs, 0) * -0.14px), 0);
+  opacity: clamp(0, calc(1 - var(--hs, 0) / 720), 1);
+}
+.hero-emblem img { position: absolute; inset: 18%; width: 64%; height: 64%; opacity: 0.075; }
+.hero-emblem .ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(234, 241, 249, 0.13); }
+.hero-emblem .r1 { inset: 5%; border: 1px dashed rgba(127, 166, 214, 0.28); }
+/* le point lumineux tourne autour de l'anneau (petit calque, très léger à animer) */
+.hero-emblem .orbit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; animation: markSpin 70s linear infinite; }
+.hero-emblem .orbit::after { content: ""; position: absolute; left: -4px; top: calc(var(--er) * -1 - 4px); width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 18px 5px rgba(127, 166, 214, 0.85); }
+
+.hero-dust { inset: 0; width: 100%; height: 100%; }
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Titre : dégradé qui scintille + entrée floutée */
+.hero-title {
+  background: linear-gradient(100deg, #EAF1F9 0%, #FFFFFF 36%, #A9C4E8 56%, #EAF1F9 74%, #FFFFFF 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  animation: titleIn 1.15s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) both, shimmer 3.6s ease-in-out 1.3s 1 both;
+}
+@keyframes titleIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.985); filter: blur(14px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+
+/* Barre de question : bordure lumineuse qui tourne */
+.hero-prompt {
+  position: relative;
+  background: rgba(10, 30, 70, 0.55);
+  box-shadow: 0 18px 60px -14px rgba(127, 166, 214, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.3s ease, background 0.3s ease, border-color 0.2s ease;
+}
+.hero-prompt::before {
+  content: ""; position: absolute; inset: -1px; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--a), transparent 0 58%, rgba(127, 166, 214, 0.95) 76%, #fff 84%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spinA 5s linear infinite;
+}
+.hero-prompt:focus-within { box-shadow: 0 22px 80px -12px rgba(127, 166, 214, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1); background: rgba(10, 30, 70, 0.75); }
+.prompt-submit { background: #fff; color: var(--bg); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.prompt-submit:hover { transform: translateY(-2px) scale(1.06); box-shadow: 0 10px 26px rgba(127, 166, 214, 0.55); }
+.chip { transition: background 0.2s, border-color 0.2s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s; }
+.chip:hover { transform: translateY(-2px); box-shadow: 0 8px 22px -6px rgba(127, 166, 214, 0.55); }
+
+/* Boutons blancs : halo qui respire + lueur au survol */
+.btn-vermilion { box-shadow: 0 10px 30px -12px rgba(127, 166, 214, 0.55); }
+.btn-vermilion:hover { box-shadow: 0 16px 44px -10px rgba(127, 166, 214, 0.85); }
+.btn-lg { animation: ctaPulse 3.4s ease-out 1s infinite; }
+@keyframes ctaPulse { 0% { box-shadow: 0 0 0 0 rgba(127, 166, 214, 0.55); } 70%, 100% { box-shadow: 0 0 0 20px rgba(127, 166, 214, 0); } }
+
+/* Barre du haut */
+.studio-logo .logo-mark { animation: logoIn 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+@keyframes logoIn { from { rotate: -240deg; opacity: 0; scale: 0.5; } to { rotate: 0deg; opacity: 1; scale: 1; } }
+.nav-links a { position: relative; }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+.nav-links a:hover::after { transform: scaleX(1); }
+.scroll-progress { background: linear-gradient(90deg, var(--accent), #fff); box-shadow: 0 0 14px rgba(127, 166, 214, 0.9); }
+
+/* Bandeau du bas du hero : un trait de lumière qui court */
+.hero-horizon { overflow: hidden; background: linear-gradient(180deg, rgba(5, 18, 54, 0) 0%, rgba(5, 18, 54, 0.6) 100%); }
+.hero-horizon::before { content: ""; position: absolute; top: 0; left: 0; width: 38%; height: 1px; background: linear-gradient(90deg, transparent, #fff, transparent); animation: runLine 6.5s linear infinite; }
+@keyframes runLine { from { transform: translateX(-100%); } to { transform: translateX(270%); } }
+.horizon-item strong { transition: text-shadow 0.3s ease, color 0.3s ease; }
+.horizon-item:hover strong { text-shadow: 0 0 20px rgba(127, 166, 214, 0.95); }
+
+/* Démos : halo derrière l'anneau et reflet au sol */
+.ring-section { background: radial-gradient(60% 55% at 50% 46%, rgba(18, 48, 94, 0.75), transparent 74%); }
+.ring-section::after { content: ""; position: absolute; left: 50%; bottom: 5.2rem; width: min(880px, 90%); height: 56px; translate: -50% 0; background: radial-gradient(closest-side, rgba(127, 166, 214, 0.34), transparent); filter: blur(10px); pointer-events: none; }
+
+/* Offre : cartes qui s'éclairent sous la souris */
+.services-strip { position: relative; border-block: 0; }
+.services-strip::before, .services-strip::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(127, 166, 214, 0.55) 50%, transparent); }
+.services-strip::before { top: 0; }
+.services-strip::after { bottom: 0; }
+.offer-list li {
+  position: relative; overflow: hidden;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, -40%), rgba(127, 166, 214, 0.2), transparent 70%), var(--bg);
+}
+.offer-list li:hover { background: radial-gradient(300px circle at var(--mx, 50%) var(--my, -40%), rgba(127, 166, 214, 0.22), transparent 70%), var(--surface); }
+.offer-list li::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: linear-gradient(90deg, var(--accent), #fff); transform: scaleX(0); transform-origin: left; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.offer-list li:hover::before { transform: scaleX(1); }
+.offer-list b { transition: color 0.3s, letter-spacing 0.3s; }
+.offer-list li:hover b { color: #fff; letter-spacing: 0.12em; }
+.how li::before { content: ""; position: absolute; top: -1px; left: 0; height: 1px; width: 0; background: linear-gradient(90deg, var(--accent), #fff); transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.3s; }
+.how li.is-visible::before { width: 100%; }
+.how b { background: linear-gradient(180deg, #fff 10%, var(--accent) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.how li:not(:last-child)::after { animation: nudge 2.2s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(6px); } }
+.offer-head.reveal-scroll, .faq-intro.reveal-scroll { filter: blur(6px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s), filter 0.8s ease var(--delay, 0s); }
+.offer-head.reveal-scroll.is-visible, .faq-intro.reveal-scroll.is-visible { filter: none; }
+
+/* FAQ */
+.faq-list details { position: relative; overflow: hidden; transition: border-color 0.25s ease, background 0.3s ease, box-shadow 0.35s ease; }
+.faq-list details:hover { border-color: rgba(127, 166, 214, 0.4); background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0), rgba(127, 166, 214, 0.13), transparent 70%), var(--surface); }
+.faq-list details[open] { background: radial-gradient(520px circle at 0% 0%, rgba(127, 166, 214, 0.14), transparent 70%), var(--surface); box-shadow: 0 14px 44px -20px rgba(127, 166, 214, 0.55); }
+.faq-list details[open] summary { color: #fff; }
+.faq-list details[open] p { animation: faqIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes faqIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+/* Contact : bordure lumineuse, logo en filigrane, champs qui s'allument */
+.cta-box { position: relative; overflow: hidden; isolation: isolate; box-shadow: 0 40px 120px -44px rgba(127, 166, 214, 0.42); }
+.cta-box::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--a), transparent 0 55%, rgba(127, 166, 214, 0.9) 75%, #fff 84%, transparent 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spinA 8s linear infinite;
+}
+.cta-box::after { content: ""; position: absolute; right: -150px; bottom: -180px; width: 580px; height: 580px; z-index: -1; pointer-events: none; opacity: 0.07; background: url(/assets/logo-mark.svg) center / contain no-repeat; animation: markSpin 100s linear infinite; }
+.field input:focus, .field select:focus, .field textarea:focus { box-shadow: 0 0 0 3px rgba(127, 166, 214, 0.28), 0 10px 30px -14px rgba(127, 166, 214, 0.6); }
+
+/* Pied de page : grand « lorano » en verre */
+.mega { -webkit-text-stroke: 1px rgba(234, 241, 249, 0.16); }
+.mega span { background: linear-gradient(180deg, rgba(127, 166, 214, 0.36) 0%, rgba(127, 166, 214, 0.03) 78%); -webkit-background-clip: text; background-clip: text; }
+
+.hero.is-off *, .hero.is-off::after { animation-play-state: paused !important; }
+.cta-box:not(.fx-live)::before, .cta-box:not(.fx-live)::after { animation-play-state: paused; }
+
+@media (max-width: 700px) {
+  .hero-aurora b { display: none; }
+  .hero-emblem { width: 150vw; top: 42%; --er: 75vw; }
+  .hero-emblem img { opacity: 0.09; }
+  .ring-section::after { bottom: 3.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora i, .hero-aurora b, .hero-emblem .orbit, .hero-title, .hero-prompt::before,
+  .cta-box::before, .cta-box::after, .hero-horizon::before, .btn-lg, .studio-logo .logo-mark, .how li:not(:last-child)::after { animation: none !important; }
+  .hero-dust { display: none; }
+  .offer-head.reveal-scroll, .faq-intro.reveal-scroll { filter: none; }
+}

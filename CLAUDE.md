@@ -18,6 +18,7 @@ Source : vidéo d'analyse de sites web (SEO / design / conversion) fournie par l
 - **Logo** : trois virgules (le « 9 ») dont les ronds se superposent au centre, avec un petit trou rond au milieu, virgules qui dépassent de chaque côté. Dessin original (pas de pupille, pas de rouge : ne pas en faire un Sharingan, ni copier le symbole Otsutsuki). Généré par `python3 tools/identite/logo.py` (favicon, icônes, `assets/logo-mark.svg`, image de partage). Pas de « ® » (l'entreprise n'est pas encore créée).
 - **Palette (5 rôles)** : fond `#051236` (bleu nuit) · texte `#EAF1F9` (blanc glacé) · bouton principal `#FFFFFF` (texte `#051236`) · accent 1 `#7FA6D6` (bleu brume) · accent 2 `#12305E` (bleu encre, surfaces). Plus d'orange sur Lorano.
 - Polices Lorano : Plus Jakarta Sans + Space Mono (voir exception ci-dessus).
+- **Effets** (aurore, particules, bordures lumineuses, cartes éclairées par la souris) : bloc « EFFETS » en bas de `style.css` + `fx.js`. Toujours coupés avec `prefers-reduced-motion`, mis en pause hors écran, et légers (animer `transform`/`opacity`, pas de `mix-blend-mode`, pas de texte redessiné en continu). Mesurer les images/seconde avant d'en ajouter.
 
 ### 1. Les 3 questions (ordre du regard) — à vérifier sur chaque page avant de livrer
 1. **Où l'œil tombe-t-il en premier ?** → doit être le titre + le bouton principal.
