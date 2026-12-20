@@ -401,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const loc = card.dataset.location || '';
       const desc = card.dataset.desc || '';
       const features = (card.dataset.features || '').split(',');
-      const accent = card.dataset.accent || '#FF3D00';
+      const accent = card.dataset.accent || '#7FA6D6';
 
       pmTitle.textContent = title;
       pmTag.textContent = tag;
